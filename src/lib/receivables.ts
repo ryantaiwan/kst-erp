@@ -41,20 +41,20 @@ export async function getReceivables(options?: {
   if (outputInvoices.length === 0) return [];
 
   const ids = outputInvoices.map((i) => i.id);
-  const payments = await db
-    .select()
-    .from(receivablePayments)
-    .where(inArray(receivablePayments.invoiceId, ids));
+  const partyIds = Array.from(new Set(outputInvoices.map((i) => i.partyId).filter(Boolean))) as string[];
+
+  // 付款與客戶名稱互不依賴，平行查詢以減少往返
+  const [payments, customerRows] = await Promise.all([
+    db.select().from(receivablePayments).where(inArray(receivablePayments.invoiceId, ids)),
+    partyIds.length
+      ? db.select().from(customers).where(inArray(customers.id, partyIds))
+      : Promise.resolve([]),
+  ]);
 
   const paidByInvoice = new Map<string, number>();
   for (const p of payments) {
     paidByInvoice.set(p.invoiceId, (paidByInvoice.get(p.invoiceId) ?? 0) + p.amountCents);
   }
-
-  const partyIds = Array.from(new Set(outputInvoices.map((i) => i.partyId).filter(Boolean))) as string[];
-  const customerRows = partyIds.length
-    ? await db.select().from(customers).where(inArray(customers.id, partyIds))
-    : [];
   const customerNameById = new Map(customerRows.map((c) => [c.id, c.name]));
 
   const today = new Date();

@@ -15,7 +15,7 @@ export default async function Home() {
       db.select({ n: sql<number>`count(*)` }).from(products),
       db.select().from(quotes).orderBy(desc(quotes.createdAt)).limit(5),
       db.select({ n: sql<number>`count(*)` }).from(invoices),
-      getReceivables(),
+      getReceivables({ pageSize: 100000 }),
     ]);
 
   const totalDue = receivables.filter((r) => r.dueCents > 0).reduce((s, r) => s + r.dueCents, 0);
@@ -41,7 +41,7 @@ export default async function Home() {
         <h1 className="mt-1 text-2xl font-semibold text-[#26223d]">進銷存管理系統</h1>
         <p className="mt-2 max-w-3xl text-xs leading-6 text-[#6f6a89]">
           Vercel + Turso + Next.js 架構 · 報價單金額未稅、稅金依系統設定外加 ·
-          分潤為公司基本留 65% + 業務輸入%（以利潤為基數）+ 剩餘回公司
+          分潤為公司基本留 10% + 業務輸入%（以利潤為基數）+ 剩餘回公司
         </p>
       </div>
 

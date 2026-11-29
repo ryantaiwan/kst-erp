@@ -8,6 +8,7 @@ import { profitRecords } from "@/db/schema";
  */
 
 export async function getProfitSummary() {
+  // 合併成單次查詢：原本兩次串行往返（各 68ms）改成一次
   const [row] = await db
     .select({
       count: sql<number>`count(*)`,
@@ -15,16 +16,10 @@ export async function getProfitSummary() {
       companyBaseCents: sql<number>`coalesce(sum(${profitRecords.companyBaseCents}), 0)`,
       salespersonCents: sql<number>`coalesce(sum(${profitRecords.salespersonCents}), 0)`,
       remainderCents: sql<number>`coalesce(sum(${profitRecords.companyRemainderCents}), 0)`,
+      settledCount: sql<number>`sum(case when ${profitRecords.settledAt} is not null then 1 else 0 end)`,
+      settledSalespersonCents: sql<number>`coalesce(sum(case when ${profitRecords.settledAt} is not null then ${profitRecords.salespersonCents} else 0 end), 0)`,
     })
     .from(profitRecords);
-
-  const [settled] = await db
-    .select({
-      count: sql<number>`count(*)`,
-      salespersonCents: sql<number>`coalesce(sum(${profitRecords.salespersonCents}), 0)`,
-    })
-    .from(profitRecords)
-    .where(isNotNull(profitRecords.settledAt));
 
   return {
     count: row?.count ?? 0,
@@ -32,9 +27,9 @@ export async function getProfitSummary() {
     companyBaseCents: row?.companyBaseCents ?? 0,
     salespersonCents: row?.salespersonCents ?? 0,
     remainderCents: row?.remainderCents ?? 0,
-    settledCount: settled?.count ?? 0,
-    settledSalespersonCents: settled?.salespersonCents ?? 0,
-    unsettledSalespersonCents: (row?.salespersonCents ?? 0) - (settled?.salespersonCents ?? 0),
+    settledCount: row?.settledCount ?? 0,
+    settledSalespersonCents: row?.settledSalespersonCents ?? 0,
+    unsettledSalespersonCents: (row?.salespersonCents ?? 0) - (row?.settledSalespersonCents ?? 0),
   };
 }
 
