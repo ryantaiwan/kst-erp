@@ -5,8 +5,11 @@
  *       Q1151028001 = 民國115年/10月28日/第001筆
  */
 
+import { taiwanDateParts } from "./time";
+
+/** 民國年（以台灣時區判斷，避免台灣清晨單號落到前一天） */
 function rocYear(date: Date) {
-  return date.getUTCFullYear() - 1911;
+  return taiwanDateParts(date).year - 1911;
 }
 
 function pad(n: number, len: number) {
@@ -15,7 +18,7 @@ function pad(n: number, len: number) {
 
 /** 產生日期部分的單號前綴，例如 Q1080815 */
 export function quoteNoPrefix(date: Date) {
-  return `Q${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  return `Q${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
 }
 
 /**
@@ -38,7 +41,7 @@ export function nextQuoteNo(date: Date, existingNos: string[]) {
 
 /** 採購單號：PO + 民國年 + 月 + 日 + 流水 */
 export function nextPoNo(date: Date, existingNos: string[]) {
-  const prefix = `PO${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  const prefix = `PO${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
   const used = new Set(
     existingNos
       .filter((no) => no.startsWith(prefix))
@@ -52,7 +55,7 @@ export function nextPoNo(date: Date, existingNos: string[]) {
 
 /** 出貨單號：SH + 民國年 + 月 + 日 + 流水 */
 export function nextShipNo(date: Date, existingNos: string[]) {
-  const prefix = `SH${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  const prefix = `SH${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
   const used = new Set(
     existingNos
       .filter((no) => no.startsWith(prefix))
@@ -66,7 +69,7 @@ export function nextShipNo(date: Date, existingNos: string[]) {
 
 /** 入庫單號：RC + 民國年 + 月 + 日 + 流水 */
 export function nextReceiveNo(date: Date, existingNos: string[]) {
-  const prefix = `RC${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  const prefix = `RC${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
   const used = new Set(
     existingNos
       .filter((no) => no.startsWith(prefix))
@@ -80,7 +83,7 @@ export function nextReceiveNo(date: Date, existingNos: string[]) {
 
 /** 詢價單號：RFQ + 民國年 + 月 + 日 + 流水 */
 export function nextRfqNo(date: Date, existingNos: string[]) {
-  const prefix = `RFQ${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  const prefix = `RFQ${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
   const used = new Set(
     existingNos
       .filter((no) => no.startsWith(prefix))
@@ -94,7 +97,7 @@ export function nextRfqNo(date: Date, existingNos: string[]) {
 
 /** 銷貨訂單號：SO + 民國年 + 月 + 日 + 流水 */
 export function nextSoNo(date: Date, existingNos: string[]) {
-  const prefix = `SO${pad(rocYear(date), 3)}${pad(date.getUTCMonth() + 1, 2)}${pad(date.getUTCDate(), 2)}`;
+  const prefix = `SO${pad(rocYear(date), 3)}${pad(taiwanDateParts(date).month, 2)}${pad(taiwanDateParts(date).day, 2)}`;
   const used = new Set(
     existingNos
       .filter((no) => no.startsWith(prefix))

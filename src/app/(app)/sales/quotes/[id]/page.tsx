@@ -8,6 +8,7 @@ import { customers } from "@/db/schema";
 import { QuoteEdit } from "./quote-edit";
 import { TotalsBlock } from "@/components/totals-block";
 import { QuoteActions } from "./quote-actions";
+import { toDateInputValue } from "@/lib/time";
 
 export const instant = false;
 
@@ -44,7 +45,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
         }
       />
 
-      <QuoteEdit quoteId={quote.id} customerId={quote.customerId} customers={allCustomers} handler={quote.handler ?? ""} note={quote.note ?? ""} validUntil={quote.validUntil ? quote.validUntil.toISOString().slice(0,10) : ""} items={items.map((i) => ({ description: i.description, qty: i.qty, price: i.priceCents / 100 }))} />
+      <QuoteEdit quoteId={quote.id} customerId={quote.customerId} customers={allCustomers} handler={quote.handler ?? ""} note={quote.note ?? ""} validUntil={quote.validUntil ? toDateInputValue(quote.validUntil) : ""} items={items.map((i) => ({ description: i.description, qty: i.qty, price: i.priceCents / 100 }))} />
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-5">
           <section className="rounded-xl border border-[#e9e6f3] bg-white p-5">

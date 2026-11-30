@@ -5,6 +5,7 @@ import { formatDate, formatMoney } from "@/lib/utils";
 import { getSalesOrderDetail } from "@/actions/orders";
 import { OrderEditForm } from "./order-edit-form";
 import { PrintButton } from "./print-button";
+import { toDateInputValue } from "@/lib/time";
 
 export const instant = false;
 
@@ -30,7 +31,7 @@ export default async function SalesOrderDetailPage({ params }: { params: Promise
         id={order.id}
         customerId={order.customerId}
         status={order.status}
-        expectedShipDate={order.expectedShipDate ? order.expectedShipDate.toISOString().slice(0, 10) : ""}
+        expectedShipDate={order.expectedShipDate ? toDateInputValue(order.expectedShipDate) : ""}
         customers={[{ id: customer?.id ?? order.customerId, name: customer?.name ?? "—" }]}
         products={products}
         items={items.map((i) => ({

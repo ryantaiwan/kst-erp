@@ -5,6 +5,7 @@ import { formatDate, formatMoney } from "@/lib/utils";
 import { getPurchaseOrderDetail } from "@/actions/orders";
 import { PoEditForm } from "./po-edit-form";
 import { PrintButton } from "./print-button";
+import { toDateInputValue } from "@/lib/time";
 
 export const instant = false;
 
@@ -30,7 +31,7 @@ export default async function PurchaseOrderDetailPage({ params }: { params: Prom
         id={order.id}
         supplierId={order.supplierId}
         status={order.status}
-        expectedDate={order.expectedDate ? order.expectedDate.toISOString().slice(0, 10) : ""}
+        expectedDate={order.expectedDate ? toDateInputValue(order.expectedDate) : ""}
         suppliers={[{ id: supplier?.id ?? order.supplierId, name: supplier?.name ?? "—" }]}
         items={items.map((i) => ({
           id: i.id, description: i.description, qty: i.qty, receivedQty: i.receivedQty,

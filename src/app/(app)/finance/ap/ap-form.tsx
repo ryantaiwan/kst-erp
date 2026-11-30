@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { todayInTaiwan } from "@/lib/time";
 import { reconcileInputInvoice } from "./actions";
 import { notifyError, notifySuccess } from "@/lib/notify";
 
@@ -12,7 +13,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
   const [invoiceNo, setInvoiceNo] = useState("");
   const [partyId, setPartyId] = useState("");
   const [amount, setAmount] = useState("");
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(todayInTaiwan());
   const [status, setStatus] = useState("未開");
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();

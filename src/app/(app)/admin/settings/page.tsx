@@ -3,10 +3,11 @@ import { db } from "@/db";
 import { profitRules, systemSettings, taxSettings } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { CompanySettingsForm, LoginSettingsForm, ProfitRuleForm, TaxSettingsForm } from "./settings-forms";
+import { toDateInputValue } from "@/lib/time";
 
 export const instant = false;
 
-const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+const isoDate = (d: Date) => toDateInputValue(d);
 
 export default async function SettingsPage() {
   const [taxes, rules, settings] = await Promise.all([

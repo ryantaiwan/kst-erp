@@ -2,6 +2,7 @@ import { and, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { customers, invoices, receivablePayments } from "@/db/schema";
 import { getCurrentScope } from "@/lib/scope";
+import { taiwanDateParts } from "./time";
 
 /**
  * 應收帳款的純資料查詢層（不含 Server Action API）。
@@ -57,8 +58,9 @@ export async function getReceivables(options?: {
   }
   const customerNameById = new Map(customerRows.map((c) => [c.id, c.name]));
 
-  const today = new Date();
-  const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  // 逾期天數以台灣「今天」為基準（日曆日比較）
+  const { year, month, day } = taiwanDateParts();
+  const todayUtc = Date.UTC(year, month - 1, day);
 
   return outputInvoices.map((inv) => {
     const paid = paidByInvoice.get(inv.id) ?? 0;

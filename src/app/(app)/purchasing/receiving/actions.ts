@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { taiwanDateParts } from "@/lib/time";
 import { desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import {
@@ -29,7 +30,8 @@ export async function createReceiving(input: {
 
   const now = new Date();
   const existing = await db.select({ receiveNo: receivingOrders.receiveNo }).from(receivingOrders);
-  const prefix = `RC${now.getUTCFullYear() - 1911}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
+  const t = taiwanDateParts(now);
+  const prefix = `RC${t.year - 1911}${String(t.month).padStart(2, "0")}${String(t.day).padStart(2, "0")}`;
   let seq = 1;
   while (existing.some((r) => r.receiveNo === `${prefix}${String(seq).padStart(3, "0")}`)) seq += 1;
   const receiveNo = `${prefix}${String(seq).padStart(3, "0")}`;
