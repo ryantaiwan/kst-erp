@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
 import { RecordBrowser } from "@/components/record-browser";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { getReceivables, getReceivablesCount } from "@/lib/receivables";
 import { getYearsFrom, parsePeriod, previousPeriod, type PeriodParams } from "@/lib/period";
 import { PaymentForm } from "./payment-form";
@@ -58,7 +58,7 @@ export default async function ReceivablesPage({ searchParams }: { searchParams: 
         columns={[
           { key: "no", label: "發票號碼", render: (r) => <span className="font-medium text-[#5538d6]">{r.invoice.invoiceNo}</span> },
           { key: "party", label: "客戶", render: (r) => r.partyName },
-          { key: "date", label: "開立日", render: (r) => formatDate(r.invoice.invoiceDate) },
+          { key: "date", label: "開立日", render: (r) => formatBusinessDate(r.invoice.invoiceDate) },
           { key: "amount", label: "發票金額", render: (r) => formatMoney(r.invoice.amountCents) },
           { key: "paid", label: "已收款", render: (r) => formatMoney(r.paidCents) },
           {

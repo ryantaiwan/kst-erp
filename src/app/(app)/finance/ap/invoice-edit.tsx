@@ -3,7 +3,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deleteInvoice, updateInputInvoice } from "@/actions/transactions";
 import { notifyError, notifySuccess } from "@/lib/notify";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 
 type Row = { id: string; invoiceNo: string; invoiceDate: Date; amountCents: number; status: string; paidAt: Date | null; partyId: string | null };
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
@@ -31,11 +31,11 @@ export function InvoiceEdit({ row }: { row: Row }) {
               <>
                 <dl className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
                   <Info label="發票號碼" value={row.invoiceNo} />
-                  <Info label="發票日期" value={formatDate(row.invoiceDate)} />
+                  <Info label="發票日期" value={formatBusinessDate(row.invoiceDate)} />
                   <Info label="金額" value={formatMoney(row.amountCents)} />
                   <Info label="稅金" value={formatMoney(Math.round(row.amountCents * 0.05))} />
                   <Info label="狀態" value={row.status} />
-                  <Info label="付款日" value={formatDate(row.paidAt)} />
+                  <Info label="付款日" value={formatBusinessDate(row.paidAt)} />
                   <Info label="交易對象 ID" value={row.partyId?.slice(0, 8) ?? "—"} />
                 </dl>
                 <div className="mt-4 flex gap-2">

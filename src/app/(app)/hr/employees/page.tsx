@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { getDepartments, getEmployees } from "@/lib/hr";
 import { createEmployee } from "./actions";
 import { EmployeeForm } from "./employee-form";
@@ -35,7 +35,7 @@ export default async function EmployeesPage() {
             { key: "dept", label: "部門", render: (r) => (r.departmentId ? deptMap.get(r.departmentId) ?? "—" : "—") },
             { key: "title", label: "職稱", render: (r) => r.title ?? "—" },
             { key: "phone", label: "電話", render: (r) => r.phone ?? "—" },
-            { key: "hire", label: "到職日", render: (r) => formatDate(r.hireDate) },
+            { key: "hire", label: "到職日", render: (r) => formatBusinessDate(r.hireDate) },
             { key: "salary", label: "月薪", render: (r) => formatMoney(r.salaryCents) },
             {
               key: "status",

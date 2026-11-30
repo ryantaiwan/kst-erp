@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateInputInvoice, deleteInvoice } from "@/actions/transactions";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 
 export type InvoiceRow = {
   id: string; invoiceNo: string; type: string; invoiceDate: Date;
@@ -31,11 +31,11 @@ export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () =
         <>
           <dl className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             <Info label="類型" value={row.type === "output" ? "銷項" : "進項"} />
-            <Info label="發票日期" value={formatDate(row.invoiceDate)} />
+            <Info label="發票日期" value={formatBusinessDate(row.invoiceDate)} />
             <Info label="金額" value={formatMoney(row.amountCents)} />
             <Info label="稅金" value={formatMoney(row.taxCents)} />
             <Info label="狀態" value={row.status} />
-            <Info label="付款日" value={formatDate(row.paidAt)} />
+            <Info label="付款日" value={formatBusinessDate(row.paidAt)} />
             <Info label="逾期天數" value={row.delayDays != null ? `${row.delayDays} 天` : "—"} />
             <Info label="交易對象 ID" value={row.partyId?.slice(0, 8) ?? "—"} />
           </dl>

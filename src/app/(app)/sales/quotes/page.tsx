@@ -5,7 +5,7 @@ import { customerContacts, customers, quotes } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
 import { SimplePagination } from "@/components/simple-pagination";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { currentTaxRate } from "./actions";
 import { QuoteForm } from "./quote-form";
 import { getCurrentScope } from "@/lib/scope";
@@ -83,7 +83,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
             label: "聯絡人",
             render: (r) => (r.contactId ? contactNameById.get(r.contactId) ?? "—" : "—"),
           },
-          { key: "date", label: "報價日期", render: (r) => formatDate(r.quoteDate) },
+          { key: "date", label: "報價日期", render: (r) => formatBusinessDate(r.quoteDate) },
           { key: "subtotal", label: "未稅金額", render: (r) => formatMoney(r.subtotalCents) },
           { key: "tax", label: "稅金", render: (r) => `${formatMoney(r.taxCents)}（${(r.taxRateSnapshot / 100).toFixed(0)}%）` },
           { key: "total", label: "含稅總計", render: (r) => <span className="font-medium text-[#5538d6]">{formatMoney(r.totalCents)}</span> },

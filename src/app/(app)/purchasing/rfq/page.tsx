@@ -2,7 +2,7 @@ import { db } from "@/db";
 import { suppliers } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatBusinessDate } from "@/lib/utils"
 import { RfqForm } from "./rfq-form";
 import { RfqActions } from "./rfq-actions";
 import { getRfqList } from "./actions";
@@ -38,8 +38,8 @@ export default async function RfqPage() {
         columns={[
           { key: "no", label: "詢價單號", render: (r) => <span className="font-medium text-[#5538d6]">{r.rfqNo}</span> },
           { key: "supplier", label: "供應商", render: (r) => (r.supplierId ? supplierNameById.get(r.supplierId) ?? "—" : "—") },
-          { key: "deadline", label: "報價截止", render: (r) => formatDate(r.deadline) },
-          { key: "expected", label: "期望到貨", render: (r) => formatDate(r.expectedDate) },
+          { key: "deadline", label: "報價截止", render: (r) => formatBusinessDate(r.deadline) },
+          { key: "expected", label: "期望到貨", render: (r) => formatBusinessDate(r.expectedDate) },
           { key: "created", label: "建立日", render: (r) => formatDate(r.createdAt) },
           { key: "items", label: "品項數", render: (r) => `${r.itemCount} 項` },
           {

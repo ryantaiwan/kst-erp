@@ -3,7 +3,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { customers, invoices, products, quotes, suppliers } from "@/db/schema";
 import { getReceivables } from "@/lib/receivables";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatBusinessDate, formatMoney } from "@/lib/utils";
 
 export const instant = false;
 
@@ -81,7 +81,7 @@ export default async function Home() {
                         {q.quoteNo}
                       </Link>
                     </td>
-                    <td className="py-2 text-[#57536e]">{formatDate(q.quoteDate)}</td>
+                    <td className="py-2 text-[#57536e]">{formatBusinessDate(q.quoteDate)}</td>
                     <td className="py-2 text-right">{formatMoney(q.subtotalCents)}</td>
                     <td className="py-2 text-right font-medium text-[#5538d6]">{formatMoney(q.totalCents)}</td>
                   </tr>

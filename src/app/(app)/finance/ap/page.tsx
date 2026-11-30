@@ -3,7 +3,7 @@ import { suppliers } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
 import { RecordBrowser } from "@/components/record-browser";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { getYearsFrom, parsePeriod, type PeriodParams } from "@/lib/period";
 import { getInputInvoices } from "./actions";
 import { ApForm } from "./ap-form";
@@ -45,11 +45,11 @@ export default async function ApPage({ searchParams }: { searchParams: Promise<P
         columns={[
           { key: "no", label: "發票號碼", render: (r) => <span className="font-medium text-[#5538d6]">{r.invoice.invoiceNo}</span> },
           { key: "party", label: "廠商", render: (r) => r.partyName },
-          { key: "date", label: "開立日", render: (r) => formatDate(r.invoice.invoiceDate) },
+          { key: "date", label: "開立日", render: (r) => formatBusinessDate(r.invoice.invoiceDate) },
           { key: "amount", label: "金額", render: (r) => formatMoney(r.invoice.amountCents) },
           { key: "tax", label: "稅金", render: (r) => formatMoney(r.invoice.taxCents) },
           { key: "status", label: "狀態", render: (r) => r.invoice.status },
-          { key: "paidAt", label: "付款日", render: (r) => formatDate(r.invoice.paidAt) },
+          { key: "paidAt", label: "付款日", render: (r) => formatBusinessDate(r.invoice.paidAt) },
           { key: "edit", label: "作業", render: (r) => <InvoiceEdit row={r.invoice} /> },
         ]}
       />

@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatBusinessDate } from "@/lib/utils"
 import { getEmployees, getHrSummary, getLeaveRequests } from "@/lib/hr";
 import { LeaveForm } from "./leave-form";
 import { LeaveActions } from "./leave-actions";
@@ -43,8 +43,8 @@ export default async function LeavesPage() {
           columns={[
             { key: "emp", label: "員工", render: (r) => <span className="font-medium">{r.employeeName}</span> },
             { key: "type", label: "假別", render: (r) => r.request.type },
-            { key: "start", label: "起日", render: (r) => formatDate(r.request.startDate) },
-            { key: "end", label: "迄日", render: (r) => formatDate(r.request.endDate) },
+            { key: "start", label: "起日", render: (r) => formatBusinessDate(r.request.startDate) },
+            { key: "end", label: "迄日", render: (r) => formatBusinessDate(r.request.endDate) },
             { key: "hours", label: "時數", render: (r) => `${r.request.hours} h` },
             { key: "reason", label: "事由", render: (r) => r.request.reason ?? "—" },
             {

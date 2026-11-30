@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getQuoteDetail } from "../actions";
 import { PageHeader } from "@/components/page-header";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { db } from "@/db";
 import { customers } from "@/db/schema";
 import { QuoteEdit } from "./quote-edit";
@@ -31,7 +31,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
     <>
       <PageHeader
         title={`報價單 ${quote.quoteNo}`}
-        subtitle={`${customer?.name ?? "—"} · 報價日期 ${formatDate(quote.quoteDate)}`}
+        subtitle={`${customer?.name ?? "—"} · 報價日期 ${formatBusinessDate(quote.quoteDate)}`}
         right={
           <div className="flex items-center gap-2">
             <Link
@@ -121,8 +121,8 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
             <dl className="space-y-2 text-xs">
               <Row label="報價單號" value={quote.quoteNo} />
               <Row label="狀態" value={STATUS_LABEL[quote.status] ?? quote.status} />
-              <Row label="報價日期" value={formatDate(quote.quoteDate)} />
-              <Row label="有效期限" value={formatDate(quote.validUntil)} />
+              <Row label="報價日期" value={formatBusinessDate(quote.quoteDate)} />
+              <Row label="有效期限" value={formatBusinessDate(quote.validUntil)} />
               <Row label="稅率快照" value={`${(quote.taxRateSnapshot / 100).toFixed(0)}%`} />
               <Row label="經辦人" value={quote.handler} />
             </dl>

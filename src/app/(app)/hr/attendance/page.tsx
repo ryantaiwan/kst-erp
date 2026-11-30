@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatBusinessDate } from "@/lib/utils"
 import { getAttendance, getEmployees, getHrSummary } from "@/lib/hr";
 import { AttendanceForm } from "./attendance-form";
 
@@ -37,7 +37,7 @@ export default async function AttendancePage() {
           rows={rows}
           empty="尚無出勤紀錄"
           columns={[
-            { key: "date", label: "日期", render: (r) => formatDate(r.record.date) },
+            { key: "date", label: "日期", render: (r) => formatBusinessDate(r.record.date) },
             { key: "emp", label: "員工", render: (r) => <span className="font-medium">{r.employeeName}</span> },
             { key: "no", label: "員工編號", render: (r) => r.employeeNo },
             { key: "type", label: "狀態", render: (r) => TYPE_LABEL[r.record.type] ?? r.record.type },

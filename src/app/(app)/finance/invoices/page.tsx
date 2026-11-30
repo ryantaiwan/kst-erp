@@ -4,7 +4,7 @@ import { invoices } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
 import { RecordBrowser } from "@/components/record-browser";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { getYearsFrom, parsePeriod, type PeriodParams } from "@/lib/period";
 import { InvoiceForm, VoidButton } from "./invoice-form";
 import { DetailButton } from "./detail-button";
@@ -68,7 +68,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
         columns={[
           { key: "no", label: "發票號碼", render: (r) => <span className="font-medium text-[#5538d6]">{r.invoiceNo}</span> },
           { key: "type", label: "類型", render: (r) => r.type === "output" ? "銷項" : "進項" },
-          { key: "date", label: "發票日期", render: (r) => formatDate(r.invoiceDate) },
+          { key: "date", label: "發票日期", render: (r) => formatBusinessDate(r.invoiceDate) },
           { key: "amount", label: "金額", render: (r) => formatMoney(r.amountCents) },
           { key: "tax", label: "稅金", render: (r) => formatMoney(r.taxCents) },
           { key: "status", label: "狀態", render: (r) => r.status },
