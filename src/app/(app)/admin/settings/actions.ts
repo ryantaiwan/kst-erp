@@ -83,7 +83,7 @@ export async function updateCompanySettings(formData: FormData) {
   revalidatePath("/admin/settings");
 }
 
-/** 更新登入方式開關（AUTH_ENABLE_GOOGLE 的字面值僅供顯示，實際啟用需环境变量） */
+/** 更新登入方式開關（AUTH_ENABLE_GOOGLE 的字面值僅供顯示，實際啟用需環境變數） */
 export async function updateLoginSettings(formData: FormData) {
   const google = formData.get("enableGoogle") === "true";
   await db.insert(systemSettings).values({ key: "enableGoogle", value: google ? "true" : "false" }).onConflictDoUpdate({

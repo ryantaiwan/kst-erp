@@ -13,7 +13,7 @@ export type InvoiceRow = {
 const field = "w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
 const iso = (d: Date | null) => d ? d.toISOString().slice(0, 10) : "";
 
-/** 發票詳情 / 編輯（应收與發票管理共用） */
+/** 發票詳情 / 編輯（應收與發票管理共用） */
 export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () => void }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);

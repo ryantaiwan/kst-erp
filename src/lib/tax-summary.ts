@@ -5,7 +5,7 @@ import { invoices } from "@/db/schema";
 /**
  * 稅務彙總報表資料層（唯讀）。
  * 歷史資料的 tax_cents 多為 0（稅額內含於金額），故同時提供「已紀錄稅額」
- * 與「依税率快照推估稅額」兩種數字。
+ * 與「依稅率快照推估稅額」兩種數字。
  */
 
 export type InvoiceType = "output" | "input";

@@ -34,7 +34,7 @@ async function main() {
       .update(users)
       .set({ role: "admin", accountType: "employee", status: "active" })
       .where(condition);
-    console.log(`已将 ${key} 设为管理员`);
+    console.log(`已将 ${key} 設為管理員`);
     return;
   }
 

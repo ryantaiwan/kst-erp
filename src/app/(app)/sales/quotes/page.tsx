@@ -48,7 +48,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
     <>
       <PageHeader
         title="報價單"
-        subtitle="金額未稅、稅金依系統設定外加 · 版式參考 AUO / 能匠 報價單范本"
+        subtitle="金額未稅、稅金依系統設定外加 · 版式參考 AUO / 能匠 報價單範本"
         right={
           <span className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2 text-xs text-[#8c88a6]">
             現行稅率 {(taxRate / 100).toFixed(0)}%（變更不回溯，舊單維持原稅率）

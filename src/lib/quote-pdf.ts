@@ -6,7 +6,7 @@ import { companyProfile } from "./company";
 
 /**
  * 報價單 PDF 產生器。
- * 版式參考既有范本（AUO / 能匠 等）：
+ * 版式參考既有範本（AUO / 能匠 等）：
  *   抬頭公司資訊 → Quotation 標題 → 客戶與單據資訊 → 品項表格 → 備註 → 總計
  *
  * 中文字型以 Noto Sans TC（繁體）子集內嵌。

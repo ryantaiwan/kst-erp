@@ -3,7 +3,7 @@ import { primaryKey, sqliteTable, text, integer } from "drizzle-orm/sqlite-core"
 const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
 const createdAt = () => integer("created_at", { mode: "timestamp" }).$defaultFn(() => new Date());
 
-/* ---------- Auth.js / 账号与权限 ---------- */
+/* ---------- Auth.js / 帳號與權限 ---------- */
 
 export const users = sqliteTable("user", {
   id: id(),
@@ -97,7 +97,7 @@ export const auditLogs = sqliteTable("audit_log", {
   createdAt: createdAt(),
 });
 
-/* ---------- 主数据 ---------- */
+/* ---------- 主數據 ---------- */
 
 export const customers = sqliteTable("customer", {
   id: id(),
@@ -188,7 +188,7 @@ export const inventoryTransactions = sqliteTable("inventory_transaction", {
   createdAt: createdAt(),
 });
 
-/* ---------- 报价 / 采购 ---------- */
+/* ---------- 報價 / 採購 ---------- */
 
 export const quotes = sqliteTable("quote", {
   id: id(),
@@ -278,7 +278,7 @@ export const receivingItems = sqliteTable("receiving_item", {
   qty: integer("qty").notNull(),
 });
 
-/* ---------- 销货 / 出货 ---------- */
+/* ---------- 銷货 / 出货 ---------- */
 
 export const salesOrders = sqliteTable("sales_order", {
   id: id(),
@@ -325,7 +325,7 @@ export const shipmentItems = sqliteTable("shipment_item", {
   qty: integer("qty").notNull(),
 });
 
-/* ---------- 发票 / 帐务 ---------- */
+/* ---------- 發票 / 帐務 ---------- */
 
 export const invoices = sqliteTable("invoice", {
   id: id(),

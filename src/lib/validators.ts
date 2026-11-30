@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const customerSchema = z.object({
-  code: z.string().min(1, "代号为必填"),
-  name: z.string().min(1, "公司名称为必填"),
+  code: z.string().min(1, "代號為必填"),
+  name: z.string().min(1, "公司名称為必填"),
   taxId: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
@@ -10,8 +10,8 @@ export const customerSchema = z.object({
 });
 
 export const supplierSchema = z.object({
-  code: z.string().min(1, "编号为必填"),
-  name: z.string().min(1, "厂商名称为必填"),
+  code: z.string().min(1, "編號為必填"),
+  name: z.string().min(1, "廠商名称為必填"),
   branchName: z.string().optional(),
   taxId: z.string().optional(),
   paymentTerm: z.string().optional(),
@@ -19,8 +19,8 @@ export const supplierSchema = z.object({
 });
 
 export const productSchema = z.object({
-  sku: z.string().min(1, "SKU 为必填"),
-  name: z.string().min(1, "品名为必填"),
+  sku: z.string().min(1, "SKU 為必填"),
+  name: z.string().min(1, "品名為必填"),
   unit: z.string().min(1).default("顆"),
   cost: z.coerce.number().nonnegative().default(0),
   salePrice: z.coerce.number().nonnegative().default(0),
@@ -37,7 +37,7 @@ export const quoteSchema = z.object({
   customerId: z.string().min(1),
   quoteDate: z.coerce.date(),
   validUntil: z.coerce.date().optional(),
-  items: z.array(quoteItemSchema).min(1, "至少需要一个品项"),
+  items: z.array(quoteItemSchema).min(1, "至少需要一個品項"),
   note: z.string().optional(),
 });
 

@@ -1,9 +1,9 @@
-# Excel 导入报告
+# Excel 匯入報告
 
-来源：C:\Users\profe\Desktop\進銷存開發\鋒冠科技 - 客戶部品處理表 匯入用.xlsx
-来源：C:\Users\profe\Desktop\進銷存開發\鋒冠科技 - 發票記錄表 參考用.xlsx
+來源：C:\Users\profe\Desktop\進銷存開發\鋒冠科技 - 客戶部品處理表 匯入用.xlsx
+來源：C:\Users\profe\Desktop\進銷存開發\鋒冠科技 - 發票記錄表 參考用.xlsx
 
-## 导入笔数
+## 匯入筆數
 - customers: 4
 - customerContacts: 0
 - suppliers: 265
@@ -15,7 +15,7 @@
 - skippedProfit: 3092
 - removedInvalidInvoices: 0
 
-## 警告（最多 200 则）
+## 警告（最多 200 則）
 - 銷售明細: 品項含拆行標記 Mitsubishi Q-Series [Model: Q12HCPU] 二手品[1/2]
 - 銷售明細: 品項含拆行標記 Mitsubishi Q-Series [Model: Q12HCPU] 二手品[2/2]
 - 銷售明細: 品項含拆行標記 Dyson V7 Mattress[1/3]

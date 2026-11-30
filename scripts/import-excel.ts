@@ -82,7 +82,7 @@ async function main() {
   const invoiceBook = new ExcelJS.Workbook();
   await invoiceBook.xlsx.readFile(FILES.invoice);
 
-  /* ---------- 客户与联系人 ---------- */
+  /* ---------- 客戶與聯系人 ---------- */
   const customerMap = new Map<string, string>();
   for (const sheetName of ["銷售", "維修"]) {
     const ws = master.getWorksheet(sheetName);
@@ -121,7 +121,7 @@ async function main() {
     }
   }
 
-  /* ---------- 供应商（来自发票进项） ---------- */
+  /* ---------- 供應商（來自發票進項） ---------- */
   const supplierMap = new Map<string, string>();
   for (const ws of invoiceBook.worksheets) {
     if (!ws.name.endsWith("發票記錄")) continue;
@@ -163,7 +163,7 @@ async function main() {
     counts.products += 1;
   }
 
-  /* ---------- 发票 ---------- */
+  /* ---------- 發票 ---------- */
   const allInvoices = await db.select({ id: s.invoices.id, no: s.invoices.invoiceNo }).from(s.invoices);
   for (const inv of allInvoices) {
     if (!validInvoiceNo(inv.no)) {
@@ -230,7 +230,7 @@ async function main() {
 
   await Promise.all(pending);
 
-  /* ---------- 利润计算表 ---------- */
+  /* ---------- 利潤計算表 ---------- */
   const existingProfit = new Set(
     (await db.select({ sourceId: s.profitRecords.sourceId }).from(s.profitRecords).where(eq(s.profitRecords.sourceType, "profit"))).map((r) => r.sourceId),
   );
@@ -276,15 +276,15 @@ async function main() {
   await Promise.all(profitPending);
 
   const report = [
-    "# Excel 导入报告",
+    "# Excel 導入報告",
     "",
-    `来源：${FILES.master}`,
-    `来源：${FILES.invoice}`,
+    `來源：${FILES.master}`,
+    `來源：${FILES.invoice}`,
     "",
-    "## 导入笔数",
+    "## 導入笔數",
     ...Object.entries(counts).map(([k, v]) => `- ${k}: ${v}`),
     "",
-    "## 警告（最多 200 则）",
+    "## 警告（最多 200 則）",
     ...(warnings.length ? warnings.map((w) => `- ${w}`) : ["- 无"]),
     "",
   ].join("\n");

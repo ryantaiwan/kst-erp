@@ -1,6 +1,6 @@
 /**
- * 共用商业规则：税额、分润。
- * 所有金额都以整数「分」计算，避免浮点误差。
+ * 共用商業規則：稅額、分潤。
+ * 所有金額都以整數「分」計算，避免浮點誤差。
  */
 
 export function calcTaxCents(subtotalCents: number, rateBasisPoints: number) {
@@ -23,13 +23,13 @@ export function calcProfit(input: ProfitInput) {
   const { revenueCents, costCents, companyBasePercent, salespersonPercent } = input;
 
   if (companyBasePercent < 0 || companyBasePercent > 100) {
-    throw new Error("公司基本留比例必须在 0–100 之间");
+    throw new Error("公司基本留比例必須在 0–100 之間");
   }
   if (salespersonPercent < 0 || salespersonPercent > 100) {
-    throw new Error("业务分润比例必须在 0–100 之间");
+    throw new Error("業務分潤比例必須在 0–100 之間");
   }
   if (companyBasePercent + salespersonPercent > 100) {
-    throw new Error("公司基本留 + 业务分润不得超过 100%");
+    throw new Error("公司基本留 + 業務分潤不得超過 100%");
   }
 
   const profitCents = revenueCents - costCents;

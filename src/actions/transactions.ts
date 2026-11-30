@@ -176,7 +176,7 @@ export async function voidInvoice(invoiceId: string) {
 export async function linkInvoiceToOrder(invoiceId: string, orderId: string) {
   await db.insert(invoiceItems).values({
     invoiceId, refType: "sales_order", refId: orderId,
-    description: "銷貨订单", amountCents: 0, taxCents: 0,
+    description: "銷貨訂單", amountCents: 0, taxCents: 0,
   });
   revalidatePath("/finance/invoices");
 }
@@ -209,7 +209,7 @@ export async function sendReminder(invoiceId: string, to: string) {
   if (error) throw new Error(error.message ?? "寄送失敗");
 }
 
-/* ---------- 報價單 PDF 存档至 Vercel Blob ---------- */
+/* ---------- 報價單 PDF 存檔至 Vercel Blob ---------- */
 
 export async function archiveQuotePdf(quoteId: string) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {

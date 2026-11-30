@@ -10,7 +10,7 @@ export function PermissionGuide() {
           這頁在做什麼？
         </div>
         <p className="text-[12px] leading-6 text-[#57536e]">
-          決定「誰能看到什麼功能」與「誰能修改資料」。兩張表<b>用途不同、都会立即生效</b>，設定後不用按儲存，改了就存。
+          決定「誰能看到什麼功能」與「誰能修改資料」。兩張表<b>用途不同、都會立即生效</b>，設定後不用按儲存，改了就存。
         </p>
         <ul className="mt-2 space-y-1 text-[12px] leading-5 text-[#57536e]">
           <li>• <b>上半：角色權限矩陣</b> — 控制每個「角色」能不能讀、能不能寫。</li>
