@@ -24,4 +24,37 @@ body {
   textarea {
     min-height: 2.25rem;
   }
+
+  /*
+   * 全站按鈕 / 連結按鈕的按壓回饋。
+   * 用 transform 做輕微下沉，不影響排版；disabled 與 pointer-events-none 不套用。
+   */
+  button:not(:disabled):not([aria-disabled="true"]),
+  a:not([aria-disabled="true"]):not(.pointer-events-none) {
+    transition: transform 100ms ease, filter 100ms ease, background-color 100ms ease, box-shadow 100ms ease;
+  }
+
+  button:not(:disabled):not([aria-disabled="true"]):active,
+  a:not([aria-disabled="true"]):not(.pointer-events-none):active {
+    transform: translateY(1px) scale(0.97);
+    filter: brightness(0.95);
+  }
+
+  /* 主要按鈕（紫色）按下時再加深一點 */
+  button.bg-\[\#6d4aff\]:active,
+  a.bg-\[\#6d4aff\]:active {
+    filter: brightness(0.88);
+  }
+}
+
+/* 尊重使用者的減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled),
+  a {
+    transition: none !important;
+  }
+  button:not(:disabled):active,
+  a:active {
+    transform: none !important;
+  }
 }
