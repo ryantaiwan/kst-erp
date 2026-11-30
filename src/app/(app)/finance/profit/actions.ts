@@ -53,7 +53,7 @@ export async function settleProfit(ids: string[]) {
   revalidatePath("/finance/profit");
 }
 
-/** 撤銷結算（主要用于誤操作修正） */
+/** 撤銷結算（主要用於誤操作修正） */
 export async function unSettleProfit(ids: string[]) {
   if (ids.length === 0) throw new Error("請選擇至少一筆紀錄");
   if (ids.length > 500) throw new Error("單次最多處理 500 筆");

@@ -40,7 +40,7 @@ export function QuoteActions({ quoteId, status }: { quoteId: string; status: str
           onClick={() => run(async () => {
             await confirmQuote(quoteId);
             try { const r = await archiveQuotePdf(quoteId); return r.archived ? "PDF 已存檔" : ""; }
-            catch { return ""; } // Blob 存檔失敗不影響确認
+            catch { return ""; } // Blob 存檔失敗不影響確認
           }, "已確認報價單")}
           disabled={pending}
           className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2 text-xs text-[#57536e] disabled:opacity-50"

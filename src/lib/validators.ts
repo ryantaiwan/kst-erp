@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const customerSchema = z.object({
   code: z.string().min(1, "代號為必填"),
-  name: z.string().min(1, "公司名称為必填"),
+  name: z.string().min(1, "公司名稱為必填"),
   taxId: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
@@ -11,7 +11,7 @@ export const customerSchema = z.object({
 
 export const supplierSchema = z.object({
   code: z.string().min(1, "編號為必填"),
-  name: z.string().min(1, "廠商名称為必填"),
+  name: z.string().min(1, "廠商名稱為必填"),
   branchName: z.string().optional(),
   taxId: z.string().optional(),
   paymentTerm: z.string().optional(),

@@ -278,7 +278,7 @@ export const receivingItems = sqliteTable("receiving_item", {
   qty: integer("qty").notNull(),
 });
 
-/* ---------- 銷货 / 出货 ---------- */
+/* ---------- 銷貨 / 出貨 ---------- */
 
 export const salesOrders = sqliteTable("sales_order", {
   id: id(),
@@ -325,7 +325,7 @@ export const shipmentItems = sqliteTable("shipment_item", {
   qty: integer("qty").notNull(),
 });
 
-/* ---------- 發票 / 帐務 ---------- */
+/* ---------- 發票 / 帳務 ---------- */
 
 export const invoices = sqliteTable("invoice", {
   id: id(),

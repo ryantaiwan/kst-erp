@@ -45,7 +45,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     async signIn({ account }) {
       // LINE 預設不回傳 email，不能以此作為準入條件。
-      // TODO: 之後改為檢查 external_identity 白名單與啟用状態。
+      // TODO: 之後改為檢查 external_identity 白名單與啟用狀態。
       return account?.provider === "line" || account?.provider === "google";
     },
     async jwt({ token, user }) {

@@ -3,8 +3,8 @@ import { auth } from "@/auth";
 /**
  * 資料範圍過濾（Phase 1 承諾：客戶/廠商只能看到自己的資料）。
  *
- * - employee：回傳 null，查询不過滤（看全部）
- * - customer / supplier：回傳 dataScope 所绑定的對象 ID；
+ * - employee：回傳 null，查詢不過濾（看全部）
+ * - customer / supplier：回傳 dataScope 所綁定的對象 ID；
  *   dataScope 為空時回傳 "__none__"（哨兵值，查不到任何資料），避免fail-open。
  */
 export async function getCurrentScope() {
