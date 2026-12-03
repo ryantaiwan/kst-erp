@@ -19,7 +19,7 @@ export function EditModal({
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-[#5538d6]">{title}</h3>
-          <button onClick={onClose} aria-label="關閉" className="rounded p-1 text-[#9b96b0] hover:bg-[#fbfaff]">
+          <button onClick={onClose} aria-label="關閉" className="rounded p-1 text-[#6f6a89] hover:bg-[#fbfaff]">
             <X size={16} />
           </button>
         </div>

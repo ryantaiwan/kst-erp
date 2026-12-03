@@ -39,7 +39,7 @@ export function PermissionGuide() {
           <LevelCard icon={<Users size={15} />} title="可見（自身）" desc="只看到與自己相關的資料，看不到別人的" />
           <LevelCard icon={<LockKeyhole size={15} />} title="遮蔽" desc="選單完全不顯示這個功能" />
         </div>
-        <p className="mt-3 rounded-lg bg-[#fbfaff] px-3 py-2 text-[11px] leading-5 text-[#8c88a6]">
+        <p className="mt-3 rounded-lg bg-[#fbfaff] px-3 py-2 text-[11px] leading-5 text-[#6f6a89]">
           常見用法：給客戶「報價單 = 可見（自身）、應收帳款 = 可見（自身）」，其餘設為「遮蔽」；給廠商「詢價單 / 採購訂單 = 可見（自身）」，其餘遮蔽。
         </p>
       </section>
@@ -54,7 +54,7 @@ function LevelCard({ icon, title, desc }: { icon: React.ReactNode; title: string
         {icon}
         {title}
       </div>
-      <p className="text-[11px] leading-5 text-[#8c88a6]">{desc}</p>
+      <p className="text-[11px] leading-5 text-[#6f6a89]">{desc}</p>
     </div>
   );
 }

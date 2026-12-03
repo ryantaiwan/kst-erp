@@ -31,7 +31,7 @@ export default async function InventoryPage() {
           <div className="flex gap-2">
             <Stat label="庫存紀錄" value={`${rows.length}`} tone="text-[#26223d]" />
             <Stat label="總數量" value={`${totalQty}`} tone="text-[#5538d6]" />
-            <Stat label="低於 5 件" value={`${lowStock.length}`} tone="text-[#e05a5a]" />
+            <Stat label="低於 5 件" value={`${lowStock.length}`} tone="text-[#d92d20]" />
           </div>
         }
       />
@@ -51,7 +51,7 @@ export default async function InventoryPage() {
                 return (
                   <span>
                     <span className="font-medium text-[#26223d]">{p?.name ?? "—"}</span>
-                    {p?.sku ? <span className="ml-2 text-[10px] text-[#9b96b0]">{p.sku}</span> : null}
+                    {p?.sku ? <span className="ml-2 text-[10px] text-[#6f6a89]">{p.sku}</span> : null}
                   </span>
                 );
               },
@@ -68,7 +68,7 @@ export default async function InventoryPage() {
               key: "qty",
               label: "數量",
               render: (r) => (
-                <span className={r.qty > 0 && r.qty <= 5 ? "font-medium text-[#e05a5a]" : "text-[#26223d]"}>
+                <span className={r.qty > 0 && r.qty <= 5 ? "font-medium text-[#d92d20]" : "text-[#26223d]"}>
                   {r.qty}
                 </span>
               ),
@@ -105,7 +105,7 @@ export default async function InventoryPage() {
               key: "qty",
               label: "數量",
               render: (r) => (
-                <span className={r.qty >= 0 ? "text-[#06c755]" : "text-[#e05a5a]"}>
+                <span className={r.qty >= 0 ? "text-[#087a3d]" : "text-[#d92d20]"}>
                   {r.qty >= 0 ? `+${r.qty}` : r.qty}
                 </span>
               ),
@@ -122,7 +122,7 @@ export default async function InventoryPage() {
 function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className={`text-sm font-semibold ${tone}`}>{value}</div>
     </div>
   );

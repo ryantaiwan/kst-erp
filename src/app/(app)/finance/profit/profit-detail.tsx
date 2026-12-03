@@ -28,7 +28,7 @@ export function ProfitDetail({ row }: { row: ProfitRow }) {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-5" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-[#5538d6]">利潤紀錄 {row.sourceId}</h3>
-              <button onClick={() => setOpen(false)} className="text-xs text-[#9b96b0]">關閉</button>
+              <button onClick={() => setOpen(false)} className="text-xs text-[#6f6a89]">關閉</button>
             </div>
 
             {!editing ? (
@@ -58,15 +58,15 @@ export function ProfitDetail({ row }: { row: ProfitRow }) {
                   catch (e) { setMsg(e instanceof Error ? e.message : "儲存失敗"); notifyError(e, "儲存失敗"); }
                 });
               }} className="space-y-3">
-                <label className="block text-xs text-[#8c88a6]">業務分潤比例 (%)
+                <label className="block text-xs text-[#6f6a89]">業務分潤比例 (%)
                   <input name="salespersonPercent" type="number" min="0" max="100" step="1" defaultValue={row.salespersonPercent}
                     className="mt-1 w-32 rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs" />
                 </label>
-                <p className="text-[11px] leading-5 text-[#9b96b0]">公司基本留 + 業務% 不得超過 100%；系統會依新的比例自動重算三份分配。</p>
+                <p className="text-[11px] leading-5 text-[#6f6a89]">公司基本留 + 業務% 不得超過 100%；系統會依新的比例自動重算三份分配。</p>
                 <div className="flex items-center gap-2">
                   <button type="submit" disabled={pending} className="h-9 rounded-lg bg-[#6d4aff] px-4 text-xs text-white disabled:opacity-50">{pending ? "儲存中…" : "儲存"}</button>
                   <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-lg border border-[#e9e6f3] px-4 text-xs text-[#57536e]">取消</button>
-                  {msg && <span className="text-xs text-[#e05a5a]">{msg}</span>}
+                  {msg && <span className="text-xs text-[#d92d20]">{msg}</span>}
                 </div>
               </form>
             )}
@@ -79,6 +79,6 @@ export function ProfitDetail({ row }: { row: ProfitRow }) {
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div><dt className="text-[#9b96b0]">{label}</dt><dd className="mt-0.5 break-words text-[#26223d]">{value}</dd></div>
+    <div><dt className="text-[#6f6a89]">{label}</dt><dd className="mt-0.5 break-words text-[#26223d]">{value}</dd></div>
   );
 }

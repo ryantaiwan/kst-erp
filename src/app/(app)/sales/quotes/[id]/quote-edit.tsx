@@ -20,10 +20,10 @@ export function QuoteEdit({ quoteId, customerId, customers, handler, note, valid
       {open && (
         <form action={(fd) => { setMsg(""); startTransition(async () => { try { await updateQuote(quoteId, fd); setMsg("已更新"); } catch (e) { setMsg(e instanceof Error ? e.message : "失敗"); } }); }} className="mt-4 space-y-3">
           <div className="flex flex-wrap gap-3">
-            <label className="text-xs text-[#8c88a6]">客戶<select name="customerId" defaultValue={customerId} className={field}>{customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-            <label className="text-xs text-[#8c88a6]">承辦人<input name="handler" defaultValue={handler} className={field} /></label>
-            <label className="text-xs text-[#8c88a6]">有效期<input name="validUntil" type="date" defaultValue={validUntil} className={field} /></label>
-            <label className={`${field} flex-1 text-xs text-[#8c88a6]`}>備註<input name="note" defaultValue={note} className={`mt-1 ${field}`} /></label>
+            <label className="text-xs text-[#6f6a89]">客戶<select name="customerId" defaultValue={customerId} className={field}>{customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+            <label className="text-xs text-[#6f6a89]">承辦人<input name="handler" defaultValue={handler} className={field} /></label>
+            <label className="text-xs text-[#6f6a89]">有效期<input name="validUntil" type="date" defaultValue={validUntil} className={field} /></label>
+            <label className={`${field} flex-1 text-xs text-[#6f6a89]`}>備註<input name="note" defaultValue={note} className={`mt-1 ${field}`} /></label>
           </div>
           <div className="space-y-2">
             {items.map((it, idx) => (

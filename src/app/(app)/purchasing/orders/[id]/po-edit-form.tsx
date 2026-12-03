@@ -34,17 +34,17 @@ export function PoEditForm({ id, supplierId, status, expectedDate, suppliers, it
       <section className="rounded-xl border border-[#e9e6f3] bg-white p-5">
         <h2 className="mb-3 text-sm font-semibold">訂單資訊</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label className="text-xs text-[#8c88a6]">供應商
+          <label className="text-xs text-[#6f6a89]">供應商
             <select name="supplierId" defaultValue={supplierId} className={`mt-1 ${field}`}>
               {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">狀態
+          <label className="text-xs text-[#6f6a89]">狀態
             <select name="status" defaultValue={status} className={`mt-1 ${field}`}>
               {STATUS.map((s) => <option key={s} value={s}>{LABEL[s] ?? s}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">預計到貨日
+          <label className="text-xs text-[#6f6a89]">預計到貨日
             <input name="expectedDate" type="date" defaultValue={expectedDate} className={`mt-1 ${field}`} />
           </label>
         </div>

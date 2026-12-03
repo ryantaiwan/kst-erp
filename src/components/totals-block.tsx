@@ -25,7 +25,7 @@ export function TotalsBlock({
             line.strong ? "text-sm font-semibold" : ""
           }`}
         >
-          <span className={line.strong ? "text-[#26223d]" : "text-[#8c88a6]"}>{line.label}</span>
+          <span className={line.strong ? "text-[#26223d]" : "text-[#6f6a89]"}>{line.label}</span>
           <span className={`ml-auto text-right tabular-nums ${line.tone === "accent" ? "text-[#5538d6]" : "text-[#26223d]"}`}>
             {line.value}
           </span>

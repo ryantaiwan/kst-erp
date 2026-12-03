@@ -45,14 +45,14 @@ export function RecordBrowser({
   return (
     <div className="mb-4 flex flex-col gap-3 rounded-xl border border-[#e9e6f3] bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
       <form action={basePath} method="get" className="flex flex-wrap items-end gap-2">
-        <label className="text-[11px] text-[#8c88a6]">
+        <label className="text-[11px] text-[#6f6a89]">
           年度
           <select name="year" defaultValue={selectedYear} className={`mt-1 block w-28 ${selectCls}`}>
             <option value="">全部年度</option>
             {years.map((y) => <option key={y} value={y}>{y} 年</option>)}
           </select>
         </label>
-        <label className="text-[11px] text-[#8c88a6]">
+        <label className="text-[11px] text-[#6f6a89]">
           期別
           <select name="period" defaultValue={selectedPeriod} className={`mt-1 block w-28 ${selectCls}`}>
             <option value="0">全年期</option>
@@ -72,7 +72,7 @@ export function RecordBrowser({
         )}
       </form>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8c88a6]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6f6a89]">
         <span>
           共 {total.toLocaleString("zh-TW")} 筆
           {total > 0 && <> · 顯示 {info.start}–{info.end}</>}

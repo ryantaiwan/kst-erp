@@ -23,13 +23,13 @@ export default async function Home() {
 
   const kpis = [
     { label: "客戶數", value: `${customerCount[0]?.n ?? 0}`, tone: "text-[#6d4aff]", hint: "客戶主檔" },
-    { label: "供應商數", value: `${supplierCount[0]?.n ?? 0}`, tone: "text-[#06c755]", hint: "廠商主檔" },
+    { label: "供應商數", value: `${supplierCount[0]?.n ?? 0}`, tone: "text-[#087a3d]", hint: "廠商主檔" },
     { label: "商品數", value: `${productCount[0]?.n ?? 0}`, tone: "text-[#2563eb]", hint: "商品主檔" },
-    { label: "發票筆數", value: `${invoiceCount[0]?.n ?? 0}`, tone: "text-[#f59e0b]", hint: "銷項 + 進項" },
+    { label: "發票筆數", value: `${invoiceCount[0]?.n ?? 0}`, tone: "text-[#b45309]", hint: "銷項 + 進項" },
     {
       label: "應收未收",
       value: formatMoney(totalDue),
-      tone: "text-[#e05a5a]",
+      tone: "text-[#d92d20]",
       hint: overdueCount > 0 ? `${overdueCount} 筆逾期` : "無逾期",
     },
   ];
@@ -37,7 +37,7 @@ export default async function Home() {
   return (
     <div className="mx-auto max-w-7xl">
       <div className="rounded-2xl border border-[#e9e6f3] bg-white p-6 shadow-sm">
-        <p className="text-[10px] tracking-widest text-[#8c88a6]">KEENNESS TECHNOLOGY CO., LTD. · K.S.T</p>
+        <p className="text-[10px] tracking-widest text-[#6f6a89]">KEENNESS TECHNOLOGY CO., LTD. · K.S.T</p>
         <h1 className="mt-1 text-2xl font-semibold text-[#26223d]">進銷存管理系統</h1>
         <p className="mt-2 max-w-3xl text-xs leading-6 text-[#6f6a89]">
           Vercel + Turso + Next.js 架構 · 報價單金額未稅、稅金依系統設定外加 ·
@@ -48,9 +48,9 @@ export default async function Home() {
       <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {kpis.map((k) => (
           <div key={k.label} className="rounded-xl border border-[#e9e6f3] bg-white p-4">
-            <div className="text-[10px] text-[#9b96b0]">{k.label}</div>
+            <div className="text-[10px] text-[#6f6a89]">{k.label}</div>
             <div className={`mt-1 text-lg font-semibold ${k.tone}`}>{k.value}</div>
-            <div className="mt-0.5 text-[10px] text-[#aaa5bd]">{k.hint}</div>
+            <div className="mt-0.5 text-[10px] text-[#6f6a89]">{k.hint}</div>
           </div>
         ))}
       </div>
@@ -62,11 +62,11 @@ export default async function Home() {
             <Link href="/sales/quotes" className="text-[11px] text-[#5538d6] no-underline">查看全部</Link>
           </div>
           {quoteRows.length === 0 ? (
-            <p className="py-8 text-center text-xs text-[#8c88a6]">尚無報價單</p>
+            <p className="py-8 text-center text-xs text-[#6f6a89]">尚無報價單</p>
           ) : (
             <table className="w-full text-[12px]">
               <thead>
-                <tr className="border-b border-[#f1eff7] text-left text-[#9b96b0]">
+                <tr className="border-b border-[#f1eff7] text-left text-[#6f6a89]">
                   <th className="py-2 font-medium">報價單號</th>
                   <th className="py-2 font-medium">報價日期</th>
                   <th className="py-2 text-right font-medium">未稅金額</th>
@@ -100,7 +100,7 @@ export default async function Home() {
             </li>
             <li className="flex items-center justify-between rounded-lg bg-[#faf9ff] px-3 py-2">
               <span className="text-[#57536e]">逾期應收</span>
-              <span className={overdueCount > 0 ? "font-medium text-[#e05a5a]" : "font-medium text-[#26223d]"}>
+              <span className={overdueCount > 0 ? "font-medium text-[#d92d20]" : "font-medium text-[#26223d]"}>
                 {overdueCount}
               </span>
             </li>

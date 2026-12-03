@@ -47,6 +47,7 @@ export default async function SuppliersPage({
       {!scope.filtered && <div className="mb-5"><SupplierForm /></div>}
       <SimpleTable
         rows={rows}
+        caption="供應商主檔清單"
         empty="尚無供應商資料"
         columns={[
           { key: "code", label: "編號", render: (r) => <span className="font-medium text-[#5538d6]">{r.code}</span> },

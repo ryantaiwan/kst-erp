@@ -66,7 +66,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
 
   if (orders.length === 0) {
     return (
-      <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#8c88a6]">
+      <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#6f6a89]">
         目前沒有待入庫的採購訂單。可先於「採購訂單」建立訂單。
       </div>
     );
@@ -79,7 +79,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           採購訂單
           <select
             value={orderId}
@@ -93,7 +93,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
             ))}
           </select>
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           入庫倉庫
           <select
             value={warehouseId}
@@ -105,7 +105,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
             ))}
           </select>
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           備註
           <input
             value={note}
@@ -117,7 +117,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
 
       <table className="mt-4 w-full text-[12px]">
         <thead>
-          <tr className="text-left text-[#9b96b0]">
+          <tr className="text-left text-[#6f6a89]">
             <th className="py-1 font-medium">品名</th>
             <th className="w-20 py-1 text-right font-medium">待收</th>
             <th className="w-20 py-1 font-medium">實收</th>
@@ -130,7 +130,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
           {lines.map((l, i) => (
             <tr key={l.orderItemId}>
               <td className="py-1 pr-2 text-[#26223d]">{l.description}</td>
-              <td className="py-1 pr-2 text-right text-[#8c88a6]">{l.pendingQty}</td>
+              <td className="py-1 pr-2 text-right text-[#6f6a89]">{l.pendingQty}</td>
               <td className="py-1 pr-2">
                 <input
                   value={l.qty}
@@ -204,7 +204,7 @@ export function ReceivingForm({ orders, warehouses }: { orders: Order[]; warehou
         </button>
       </div>
 
-      {msg ? <p className="mt-2 text-xs text-[#8c88a6]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-[#6f6a89]">{msg}</p> : null}
     </div>
   );
 }

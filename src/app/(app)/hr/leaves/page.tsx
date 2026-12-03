@@ -1,18 +1,12 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
+import { StatusBadge } from "@/components/status-badge";
 import { formatDate, formatBusinessDate } from "@/lib/utils"
 import { getEmployees, getHrSummary, getLeaveRequests } from "@/lib/hr";
 import { LeaveForm } from "./leave-form";
 import { LeaveActions } from "./leave-actions";
 
 export const instant = false;
-
-const STATUS_LABEL: Record<string, string> = {
-  pending: "待審核",
-  approved: "已核准",
-  rejected: "已駁回",
-  cancelled: "已取消",
-};
 
 export default async function LeavesPage() {
   const [rows, employees, summary] = await Promise.all([getLeaveRequests(), getEmployees(), getHrSummary()]);
@@ -25,11 +19,11 @@ export default async function LeavesPage() {
         right={
           <div className="flex gap-2">
             <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-              <div className="text-[10px] text-[#9b96b0]">待審核</div>
-              <div className="text-sm font-semibold text-[#e05a5a]">{summary.pendingLeaves ?? 0} 筆</div>
+              <div className="text-[10px] text-[#6f6a89]">待審核</div>
+              <div className="text-sm font-semibold text-[#d92d20]">{summary.pendingLeaves ?? 0} 筆</div>
             </div>
             <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-              <div className="text-[10px] text-[#9b96b0]">已核准時數</div>
+              <div className="text-[10px] text-[#6f6a89]">已核准時數</div>
               <div className="text-sm font-semibold text-[#5538d6]">{summary.approvedLeaveHours ?? 0} h</div>
             </div>
           </div>
@@ -50,11 +44,7 @@ export default async function LeavesPage() {
             {
               key: "status",
               label: "狀態",
-              render: (r) => {
-                const s = r.request.status;
-                const tone = s === "approved" ? "text-[#0d8a45]" : s === "rejected" ? "text-[#e05a5a]" : "text-[#9b96b0]";
-                return <span className={tone}>{STATUS_LABEL[s] ?? s}</span>;
-              },
+              render: (r) => <StatusBadge status={r.request.status} domain="leave" />,
             },
             {
               key: "action",

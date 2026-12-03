@@ -21,7 +21,7 @@ export function ReleaseEditor({ shipmentId }: { shipmentId: string }) {
       </button>
       {open && (
         <div className="mt-2 space-y-2 rounded-lg bg-[#fbfaff] p-3 text-left" onClick={(e) => e.stopPropagation()}>
-          {items.length === 0 && <div className="text-[11px] text-[#9b96b0]">載入中或無品項</div>}
+          {items.length === 0 && <div className="text-[11px] text-[#6f6a89]">載入中或無品項</div>}
           {items.map((it) => <ReleaseRow key={it.id} item={it} disabled={pending} onSave={(rel, ser) => startTransition(() => linkReleaseNo(it.id, rel, ser))} />)}
         </div>
       )}

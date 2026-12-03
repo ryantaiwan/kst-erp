@@ -28,8 +28,8 @@ export default async function ApPage({ searchParams }: { searchParams: Promise<P
         right={
           <div className="flex flex-wrap gap-2">
             <Stat label="進項總額" value={formatMoney(data.totalCents)} tone="text-[#26223d]" />
-            <Stat label="已付款" value={formatMoney(data.paidCents)} tone="text-[#06c755]" />
-            <Stat label="未付款" value={formatMoney(data.unpaidCents)} tone="text-[#e05a5a]" />
+            <Stat label="已付款" value={formatMoney(data.paidCents)} tone="text-[#087a3d]" />
+            <Stat label="未付款" value={formatMoney(data.unpaidCents)} tone="text-[#d92d20]" />
           </div>
         }
       />
@@ -60,7 +60,7 @@ export default async function ApPage({ searchParams }: { searchParams: Promise<P
 function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className={`text-sm font-semibold ${tone}`}>{value}</div>
     </div>
   );

@@ -55,7 +55,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           供應商（可稍後指定）
           <select
             value={supplierId}
@@ -68,7 +68,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           報價截止日
           <input
             value={deadline}
@@ -77,7 +77,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
             className="mt-1 block w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d]"
           />
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           期望到貨日
           <input
             value={expectedDate}
@@ -90,7 +90,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
 
       <table className="mt-4 w-full text-[12px]">
         <thead>
-          <tr className="text-left text-[#9b96b0]">
+          <tr className="text-left text-[#6f6a89]">
             <th className="w-8 py-1 font-medium">#</th>
             <th className="py-1 font-medium">品名 / 型號</th>
             <th className="w-24 py-1 font-medium">數量</th>
@@ -101,7 +101,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
-              <td className="py-1 text-[#9b96b0]">{i + 1}</td>
+              <td className="py-1 text-[#6f6a89]">{i + 1}</td>
               <td className="py-1 pr-2">
                 <input
                   value={r.description}
@@ -134,7 +134,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
                   type="button"
                   onClick={() => setRows((prev) => prev.filter((_, idx) => idx !== i))}
                   disabled={rows.length === 1}
-                  className="text-[#c3bfd4] hover:text-[#e05a5a]"
+                  className="text-[#c3bfd4] hover:text-[#d92d20]"
                 >
                   ×
                 </button>
@@ -162,7 +162,7 @@ export function RfqForm({ suppliers }: { suppliers: Option[] }) {
         </button>
       </div>
 
-      {msg ? <p className="mt-2 text-xs text-[#8c88a6]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-[#6f6a89]">{msg}</p> : null}
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function BlueprintPage() {
         <dl className="grid gap-3 md:grid-cols-2">
           {STACK.map(([k, v]) => (
             <div key={k} className="rounded-lg bg-[#fbfaff] px-3 py-2">
-              <dt className="text-[11px] text-[#9b96b0]">{k}</dt>
+              <dt className="text-[11px] text-[#6f6a89]">{k}</dt>
               <dd className="mt-1 text-xs text-[#26223d]">{v}</dd>
             </div>
           ))}

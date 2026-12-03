@@ -24,7 +24,7 @@ export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () =
     <div className="rounded-xl border border-[#e0d8fa] bg-[#faf8ff] p-4">
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-[#5538d6]">發票 {row.invoiceNo}</h3>
-        <button onClick={onClose} className="text-xs text-[#9b96b0]">關閉</button>
+        <button onClick={onClose} className="text-xs text-[#6f6a89]">關閉</button>
       </div>
 
       {!editing ? (
@@ -44,7 +44,7 @@ export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () =
             <button onClick={() => {
               if (!confirm("確定刪除這張發票？")) return;
               startTransition(async () => { await deleteInvoice(row.id); onClose(); router.refresh(); });
-            }} disabled={pending} className="h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#e05a5a] disabled:opacity-50">刪除</button>
+            }} disabled={pending} className="h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#d92d20] disabled:opacity-50">刪除</button>
           </div>
         </>
       ) : (
@@ -56,15 +56,15 @@ export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () =
           });
         }} className="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <input type="hidden" name="id" value={row.id} />
-          <label className="text-[11px] text-[#8c88a6]">發票號碼<input name="invoiceNo" defaultValue={row.invoiceNo} className={`mt-1 ${field}`} /></label>
-          <label className="text-[11px] text-[#8c88a6]">發票日期<input name="invoiceDate" type="date" defaultValue={iso(row.invoiceDate)} className={`mt-1 ${field}`} /></label>
-          <label className="text-[11px] text-[#8c88a6]">金額<input name="amount" type="number" step="1" defaultValue={row.amountCents / 100} className={`mt-1 ${field}`} /></label>
-          <label className="text-[11px] text-[#8c88a6]">狀態<select name="status" defaultValue={row.status} className={`mt-1 ${field}`}><option value="未開">未開</option><option value="已開立">已開立</option><option value="待付款">待付款</option><option value="已付款">已付款</option><option value="部分付款">部分付款</option><option value="void">作廢</option></select></label>
-          <label className="text-[11px] text-[#8c88a6]">付款日<input name="paidAt" type="date" defaultValue={iso(row.paidAt)} className={`mt-1 ${field}`} /></label>
+          <label className="text-[11px] text-[#6f6a89]">發票號碼<input name="invoiceNo" defaultValue={row.invoiceNo} className={`mt-1 ${field}`} /></label>
+          <label className="text-[11px] text-[#6f6a89]">發票日期<input name="invoiceDate" type="date" defaultValue={iso(row.invoiceDate)} className={`mt-1 ${field}`} /></label>
+          <label className="text-[11px] text-[#6f6a89]">金額<input name="amount" type="number" step="1" defaultValue={row.amountCents / 100} className={`mt-1 ${field}`} /></label>
+          <label className="text-[11px] text-[#6f6a89]">狀態<select name="status" defaultValue={row.status} className={`mt-1 ${field}`}><option value="未開">未開</option><option value="已開立">已開立</option><option value="待付款">待付款</option><option value="已付款">已付款</option><option value="部分付款">部分付款</option><option value="void">作廢</option></select></label>
+          <label className="text-[11px] text-[#6f6a89]">付款日<input name="paidAt" type="date" defaultValue={iso(row.paidAt)} className={`mt-1 ${field}`} /></label>
           <div className="flex items-end gap-2 sm:col-span-3">
             <button type="submit" disabled={pending} className="h-9 rounded-lg bg-[#6d4aff] px-4 text-xs text-white disabled:opacity-50">{pending ? "儲存中…" : "儲存"}</button>
             <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-lg border border-[#e9e6f3] px-4 text-xs text-[#57536e]">取消</button>
-            {msg && <span className="text-[11px] text-[#e05a5a]">{msg}</span>}
+            {msg && <span className="text-[11px] text-[#d92d20]">{msg}</span>}
           </div>
         </form>
       )}
@@ -75,7 +75,7 @@ export function InvoiceDetail({ row, onClose }: { row: InvoiceRow; onClose: () =
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[#9b96b0]">{label}</dt>
+      <dt className="text-[#6f6a89]">{label}</dt>
       <dd className="mt-0.5 text-[#26223d]">{value}</dd>
     </div>
   );

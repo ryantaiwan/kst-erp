@@ -10,7 +10,7 @@ export default function SignInPage() {
           KST
         </div>
         <h1 className="mt-4 text-xl font-semibold">KST ERP 登入</h1>
-        <p className="mt-2 text-xs leading-6 text-[#8c88a6]">
+        <p className="mt-2 text-xs leading-6 text-[#6f6a89]">
           鋒冠科技有限公司 · Keenness Technology Co., Ltd.
         </p>
         <button
@@ -19,7 +19,7 @@ export default function SignInPage() {
         >
           使用 LINE 登入
         </button>
-        <p className="mt-4 text-[11px] text-[#aaa5bd]">
+        <p className="mt-4 text-[11px] text-[#6f6a89]">
           第一個登入的帳號會自動成為系統管理員
         </p>
       </div>

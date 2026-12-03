@@ -6,7 +6,7 @@ import { notifyError, notifySuccess } from "@/lib/notify";
 import type { DepartmentData } from "./customer-tabs";
 
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function DepartmentTab({ customerId, departments }: {
   customerId: string; departments: DepartmentData[];
@@ -34,7 +34,7 @@ export function DepartmentTab({ customerId, departments }: {
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold">客戶內部部門</h2>
-            <p className="mt-1 text-[11px] text-[#9b96b0]">兩層結構：上層部門 → 下級部門 · 可供聯絡人歸屬</p>
+            <p className="mt-1 text-[11px] text-[#6f6a89]">兩層結構：上層部門 → 下級部門 · 可供聯絡人歸屬</p>
           </div>
           <button onClick={() => setAdding(!adding)} className="rounded-lg bg-[#6d4aff] px-3 py-2 text-xs text-white">
             {adding ? "收合" : "＋ 新增部門"}
@@ -54,7 +54,7 @@ export function DepartmentTab({ customerId, departments }: {
         )}
 
         {departments.length === 0 ? (
-          <p className="text-xs text-[#9b96b0]">尚無部門，先建立頂層部門（如「管理處」），再建立其下級部門（如「採購課」）。</p>
+          <p className="text-xs text-[#6f6a89]">尚無部門，先建立頂層部門（如「管理處」），再建立其下級部門（如「採購課」）。</p>
         ) : (
           <div className="space-y-2">
             {roots.map((root) => (
@@ -66,7 +66,7 @@ export function DepartmentTab({ customerId, departments }: {
                   <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fbfaff] px-3 py-2">
                     <span className="flex items-center gap-2 text-xs font-semibold text-[#5538d6]">
                       <span className="rounded bg-[#e9e3fb] px-2 py-0.5 text-[10px]">上層</span>
-                      {root.name} <span className="text-[10px] font-normal text-[#9b96b0]">{root.code}</span>
+                      {root.name} <span className="text-[10px] font-normal text-[#6f6a89]">{root.code}</span>
                     </span>
                     <DeptActions onEdit={() => setEditing(root.id)} onDelete={() => {
                       if (!confirm(`刪除部門「${root.name}」？下級部門會提升到上一層。`)) return;
@@ -84,8 +84,8 @@ export function DepartmentTab({ customerId, departments }: {
                         <span className="flex items-center gap-2 text-xs text-[#57536e]">
                           <span className="text-[#c3bfd4]">└</span>
                           <span className="rounded bg-[#f3f0fc] px-2 py-0.5 text-[10px]">下級</span>
-                          {child.name} <span className="text-[10px] text-[#9b96b0]">{child.code}</span>
-                          {child.manager && <span className="text-[10px] text-[#9b96b0]">主管：{child.manager}</span>}
+                          {child.name} <span className="text-[10px] text-[#6f6a89]">{child.code}</span>
+                          {child.manager && <span className="text-[10px] text-[#6f6a89]">主管：{child.manager}</span>}
                         </span>
                         <DeptActions onEdit={() => setEditing(child.id)} onDelete={() => {
                           if (!confirm(`刪除部門「${child.name}」？`)) return;
@@ -117,7 +117,7 @@ function DeptForm({ d, roots, onSubmit, onCancel, pending }: {
       <label className={`${label} sm:col-span-2 lg:col-span-3`}>備註<input name="note" defaultValue={d.note} className={field} /></label>
       <div className="flex items-end gap-2">
         <button type="submit" disabled={pending} className="h-9 rounded-lg bg-[#6d4aff] px-4 text-xs text-white">存</button>
-        <button type="button" onClick={onCancel} className="text-xs text-[#9b96b0]">取消</button>
+        <button type="button" onClick={onCancel} className="text-xs text-[#6f6a89]">取消</button>
       </div>
     </form>
   );
@@ -127,7 +127,7 @@ function DeptActions({ onEdit, onDelete, pending }: { onEdit: () => void; onDele
   return (
     <span className="flex gap-2">
       <button onClick={onEdit} className="text-[11px] text-[#5538d6] hover:underline">編輯</button>
-      <button onClick={onDelete} disabled={pending} className="text-[11px] text-[#e05a5a] hover:underline">刪除</button>
+      <button onClick={onDelete} disabled={pending} className="text-[11px] text-[#d92d20] hover:underline">刪除</button>
     </span>
   );
 }

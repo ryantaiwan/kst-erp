@@ -42,7 +42,7 @@ export default async function ReceivablesPage({ searchParams }: { searchParams: 
           <div className="flex flex-wrap gap-2">
             <Stat label="未收款筆數" value={`${outstanding.length}`} tone="text-[#26223d]" />
             <Stat label="未收款總額" value={formatMoney(totalDue)} tone="text-[#5538d6]" />
-            <Stat label="逾期金額" value={formatMoney(totalOverdue)} tone="text-[#e05a5a]" />
+            <Stat label="逾期金額" value={formatMoney(totalOverdue)} tone="text-[#d92d20]" />
           </div>
         }
       />
@@ -65,7 +65,7 @@ export default async function ReceivablesPage({ searchParams }: { searchParams: 
             key: "due",
             label: "未收款",
             render: (r) => (
-              <span className={r.dueCents > 0 ? "font-medium text-[#e05a5a]" : "text-[#9b96b0]"}>
+              <span className={r.dueCents > 0 ? "font-medium text-[#d92d20]" : "text-[#6f6a89]"}>
                 {formatMoney(r.dueCents)}
               </span>
             ),
@@ -75,7 +75,7 @@ export default async function ReceivablesPage({ searchParams }: { searchParams: 
             label: "逾期天數",
             render: (r) => (
               r.dueCents > 0 ? (
-                <span className={r.overdue ? "font-medium text-[#e05a5a]" : "text-[#57536e]"}>{r.delayDays} 天</span>
+                <span className={r.overdue ? "font-medium text-[#d92d20]" : "text-[#57536e]"}>{r.delayDays} 天</span>
               ) : "—"
             ),
           },
@@ -91,7 +91,7 @@ export default async function ReceivablesPage({ searchParams }: { searchParams: 
 function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className={`text-sm font-semibold ${tone}`}>{value}</div>
     </div>
   );

@@ -21,7 +21,7 @@ export function ShipmentForm({ orders }: { orders: Order[] }) {
 
   if (orders.length === 0) {
     return (
-      <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#8c88a6]">
+      <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#6f6a89]">
         目前沒有待出貨的銷貨訂單。可先於「銷貨訂單」建立訂單。
       </div>
     );
@@ -30,7 +30,7 @@ export function ShipmentForm({ orders }: { orders: Order[] }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="min-w-72 text-xs text-[#8c88a6]">
+        <label className="min-w-72 text-xs text-[#6f6a89]">
           待出貨訂單
           <select
             value={soId}
@@ -44,7 +44,7 @@ export function ShipmentForm({ orders }: { orders: Order[] }) {
             ))}
           </select>
         </label>
-        <label className="min-w-56 flex-1 text-xs text-[#8c88a6]">
+        <label className="min-w-56 flex-1 text-xs text-[#6f6a89]">
           備註
           <input
             value={note}
@@ -73,7 +73,7 @@ export function ShipmentForm({ orders }: { orders: Order[] }) {
           {pending ? "出貨中…" : "建立出貨單"}
         </button>
       </div>
-      {msg ? <p className="mt-2 text-xs text-[#8c88a6]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-[#6f6a89]">{msg}</p> : null}
     </div>
   );
 }

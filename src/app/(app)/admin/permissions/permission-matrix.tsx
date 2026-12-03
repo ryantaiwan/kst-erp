@@ -46,16 +46,16 @@ export function PermissionMatrix({
       <section className="mb-6 rounded-xl border border-[#e9e6f3] bg-white p-5">
         <div className="mb-1 flex items-center gap-2">
           <h2 className="text-sm font-semibold text-[#26223d]">角色權限矩陣</h2>
-          {pending ? <span className="text-[10px] text-[#9b96b0]">儲存中…</span> : null}
+          {pending ? <span className="text-[10px] text-[#6f6a89]">儲存中…</span> : null}
         </div>
-        <p className="mb-4 text-[11px] leading-5 text-[#9b96b0]">
+        <p className="mb-4 text-[11px] leading-5 text-[#6f6a89]">
           勾選「讀」代表該角色可查看此模組，勾選「寫」代表可新增 / 修改。<b>直接點方塊即可變更，不需按儲存</b>。
           <br />此表目前主要作為角色記錄，寫入操作的強制檢查仍在陸續補上。
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-[11px]">
             <thead>
-              <tr className="text-left text-[#9b96b0]">
+              <tr className="text-left text-[#6f6a89]">
                 <th className="w-40 py-2 font-medium">模組</th>
                 {roles.map((r) => (
                   <th key={r.key} className="min-w-24 py-2 text-center font-medium">
@@ -71,7 +71,7 @@ export function PermissionMatrix({
                   {roles.map((r) => (
                     <td key={r.key} className="py-2">
                       <div className="flex items-center justify-center gap-2">
-                        <label className="flex items-center gap-1 text-[10px] text-[#8c88a6]">
+                        <label className="flex items-center gap-1 text-[10px] text-[#6f6a89]">
                           <input
                             type="checkbox"
                             checked={permLookup.has(`${r.key}|${m.key}|read`)}
@@ -79,7 +79,7 @@ export function PermissionMatrix({
                           />
                           讀
                         </label>
-                        <label className="flex items-center gap-1 text-[10px] text-[#8c88a6]">
+                        <label className="flex items-center gap-1 text-[10px] text-[#6f6a89]">
                           <input
                             type="checkbox"
                             checked={permLookup.has(`${r.key}|${m.key}|write`)}
@@ -99,14 +99,14 @@ export function PermissionMatrix({
 
       <section className="rounded-xl border border-[#e9e6f3] bg-white p-5">
         <h2 className="mb-1 text-sm font-semibold text-[#26223d]">功能可見範圍</h2>
-        <p className="mb-4 text-[11px] leading-5 text-[#9b96b0]">
+        <p className="mb-4 text-[11px] leading-5 text-[#6f6a89]">
           下拉選擇各帳號類型能看到的功能程度。<b>選「遮蔽」該功能就不會出現在左側選單</b>，選完立即生效。
           <br />客戶 / 廠商只會看到與自己相關的資料；員工預設看到全部功能，不受此表限制。
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-[11px]">
             <thead>
-              <tr className="text-left text-[#9b96b0]">
+              <tr className="text-left text-[#6f6a89]">
                 <th className="w-40 py-2 font-medium">功能</th>
                 {accountTypes.map((t) => (
                   <th key={t.key} className="min-w-36 py-2 text-center font-medium">

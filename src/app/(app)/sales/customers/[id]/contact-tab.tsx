@@ -6,7 +6,7 @@ import { notifyError, notifySuccess } from "@/lib/notify";
 import type { ContactData, DepartmentData } from "./customer-tabs";
 
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function ContactTab({ customerId, contacts, departments }: {
   customerId: string; contacts: ContactData[]; departments: DepartmentData[];
@@ -51,11 +51,11 @@ export function ContactTab({ customerId, contacts, departments }: {
           </form>
         )}
         {contacts.length === 0 ? (
-          <p className="text-xs text-[#9b96b0]">尚無聯絡人</p>
+          <p className="text-xs text-[#6f6a89]">尚無聯絡人</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-max text-xs">
-              <thead><tr className="bg-[#fbfaff] text-left text-[#9b96b0]">
+              <thead><tr className="bg-[#fbfaff] text-left text-[#6f6a89]">
                 <th className="px-3 py-2 font-medium">姓名</th><th className="px-3 py-2 font-medium">部門</th>
                 <th className="px-3 py-2 font-medium">手機</th><th className="px-3 py-2 font-medium">電話</th>
                 <th className="px-3 py-2 font-medium">分機</th><th className="px-3 py-2 font-medium">Email</th>
@@ -76,7 +76,7 @@ export function ContactTab({ customerId, contacts, departments }: {
                         <label className={`${label} flex items-end gap-2`}><input name="isPrimary" type="checkbox" value="true" defaultChecked={c.isPrimary} className="mb-2" />主要聯絡人</label>
                         <div className="flex items-end gap-2">
                           <button type="submit" disabled={pending} className="h-9 rounded-lg bg-[#6d4aff] px-4 text-xs text-white">存</button>
-                          <button type="button" onClick={() => setEditing(null)} className="text-xs text-[#9b96b0]">取消</button>
+                          <button type="button" onClick={() => setEditing(null)} className="text-xs text-[#6f6a89]">取消</button>
                         </div>
                       </form>
                     </td>
@@ -94,7 +94,7 @@ export function ContactTab({ customerId, contacts, departments }: {
                         <button disabled={pending} onClick={() => {
                           if (!confirm(`刪除聯絡人「${c.name}」？`)) return;
                           startTransition(async () => { await deleteContact(c.id, customerId); notifySuccess("已刪除"); router.refresh(); });
-                        }} className="ml-2 text-[11px] text-[#e05a5a] hover:underline">刪除</button>
+                        }} className="ml-2 text-[11px] text-[#d92d20] hover:underline">刪除</button>
                       </td>
                     </>
                   )}

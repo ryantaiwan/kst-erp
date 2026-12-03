@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { customers } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
+import { StatusBadge } from "@/components/status-badge";
 import { CustomerForm } from "./customer-form";
 import { getCurrentScope } from "@/lib/scope";
 
@@ -46,6 +47,7 @@ export default async function CustomersPage({
       {!scope.filtered && <div className="mb-5"><CustomerForm /></div>}
       <SimpleTable
         rows={rows}
+        caption="客戶主檔清單"
         empty="尚無客戶資料"
         columns={[
           { key: "code", label: "代號", render: (r) => <span className="font-medium text-[#5538d6]">{r.code}</span> },
@@ -53,7 +55,7 @@ export default async function CustomersPage({
           { key: "taxId", label: "統編", render: (r) => r.taxId ?? "—" },
           { key: "phone", label: "電話", render: (r) => r.phone ?? "—" },
           { key: "address", label: "地址", render: (r) => r.address ?? "—" },
-          { key: "status", label: "狀態", render: (r) => r.status },
+          { key: "status", label: "狀態", render: (r) => <StatusBadge status={r.status} /> },
         ]}
       />
     </>

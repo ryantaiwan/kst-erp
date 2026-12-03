@@ -25,7 +25,7 @@ export default function SpecPage() {
               {g.items.map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="text-xs text-[#57536e] no-underline hover:text-[#6d4aff]">
-                    {label} <span className="ml-1 text-[10px] text-[#aaa5bd]">{href}</span>
+                    {label} <span className="ml-1 text-[10px] text-[#6f6a89]">{href}</span>
                   </Link>
                 </li>
               ))}

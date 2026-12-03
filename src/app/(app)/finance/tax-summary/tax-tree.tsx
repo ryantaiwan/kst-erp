@@ -8,7 +8,7 @@ type YearGroup = { year: string; months: { month: string; days: DailyTaxRow[] }[
 
 // 銷項紫、進項綠，與全站顏色語彙一致
 const OUTPUT = { text: "text-[#6d4aff]", bg: "bg-[#f3f0fc]", dot: "bg-[#6d4aff]" };
-const INPUT = { text: "text-[#0a9e50]", bg: "bg-[#eefaf3]", dot: "bg-[#0a9e50]" };
+const INPUT = { text: "text-[#087a3d]", bg: "bg-[#eefaf3]", dot: "bg-[#0a9e50]" };
 
 function buildTree(rows: DailyTaxRow[]): YearGroup[] {
   const years = new Map<string, Map<string, DailyTaxRow[]>>();
@@ -62,14 +62,14 @@ export function TaxTree({ rows }: { rows: DailyTaxRow[] }) {
   };
 
   if (tree.length === 0) {
-    return <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#9b96b0]">無資料</div>;
+    return <div className="rounded-xl border border-[#e9e6f3] bg-white p-8 text-center text-sm text-[#6f6a89]">無資料</div>;
   }
 
   return (
     <div className="space-y-3">
       {/* 圖例 */}
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#e9e6f3] bg-white px-4 py-2 text-[11px]">
-        <span className="text-[#9b96b0]">顏色標示：</span>
+        <span className="text-[#6f6a89]">顏色標示：</span>
         <span className={`flex items-center gap-1.5 font-medium ${OUTPUT.text}`}><span className={`h-2 w-2 rounded-full ${OUTPUT.dot}`} />銷項發票</span>
         <span className={`flex items-center gap-1.5 font-medium ${INPUT.text}`}><span className={`h-2 w-2 rounded-full ${INPUT.dot}`} />進項發票</span>
       </div>
@@ -114,7 +114,7 @@ export function TaxTree({ rows }: { rows: DailyTaxRow[] }) {
                           <table className="w-full min-w-max text-[11px]">
                             <thead>
                               <tr>
-                                <th className="px-3 py-2 text-left font-medium text-[#9b96b0]">日期</th>
+                                <th className="px-3 py-2 text-left font-medium text-[#6f6a89]">日期</th>
                                 <th colSpan={2} className={`border-b-2 px-3 py-2 text-center font-semibold ${OUTPUT.text} ${OUTPUT.bg}`}>
                                   銷項發票
                                 </th>
@@ -122,7 +122,7 @@ export function TaxTree({ rows }: { rows: DailyTaxRow[] }) {
                                   進項發票
                                 </th>
                               </tr>
-                              <tr className="bg-[#fcfbff] text-[#9b96b0]">
+                              <tr className="bg-[#fcfbff] text-[#6f6a89]">
                                 <th className="px-3 py-1.5" />
                                 <th className={`px-3 py-1.5 text-right font-medium ${OUTPUT.text}`}>筆數</th>
                                 <th className={`px-3 py-1.5 text-right font-medium ${OUTPUT.text}`}>金額</th>

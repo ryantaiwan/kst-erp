@@ -32,7 +32,7 @@ export default async function HrHomePage() {
             className="rounded-xl border border-[#e9e6f3] bg-white p-5 transition hover:border-[#6d4aff] hover:shadow-sm"
           >
             <div className="text-sm font-semibold text-[#5538d6]">{l.label} →</div>
-            <div className="mt-1 text-xs text-[#9b96b0]">{l.desc}</div>
+            <div className="mt-1 text-xs text-[#6f6a89]">{l.desc}</div>
           </Link>
         ))}
       </div>
@@ -43,9 +43,9 @@ export default async function HrHomePage() {
 function Card({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
-      <div className="text-[11px] text-[#9b96b0]">{label}</div>
+      <div className="text-[11px] text-[#6f6a89]">{label}</div>
       <div className="mt-1 text-lg font-semibold text-[#26223d]">{value}</div>
-      <div className="mt-1 text-[10px] text-[#9b96b0]">{sub}</div>
+      <div className="mt-1 text-[10px] text-[#6f6a89]">{sub}</div>
     </div>
   );
 }

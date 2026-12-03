@@ -11,7 +11,7 @@ type Row = {
   paymentTerm: string | null; platformCode: string | null; status: string;
 };
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function SupplierEdit({ row }: { row: Row }) {
   const router = useRouter();
@@ -44,7 +44,7 @@ export function SupplierEdit({ row }: { row: Row }) {
               <button type="button" disabled={pending} onClick={() => {
                 if (!confirm(`確定刪除供應商「${row.name}」？`)) return;
                 startTransition(async () => { await deleteSupplier(row.id); notifySuccess("已刪除"); setOpen(false); router.refresh(); });
-              }} className="ml-auto h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#e05a5a]">刪除</button>
+              }} className="ml-auto h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#d92d20]">刪除</button>
             </div>
           </form>
         </EditModal>

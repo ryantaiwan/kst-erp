@@ -15,21 +15,21 @@ export function InventoryForm({ products, warehouses }: { products: { id: string
       </button>
       {open && (
         <form action={(fd) => { setMessage(""); startTransition(async () => { try { await adjustInventory(fd); setOpen(false); } catch (e) { setMessage(e instanceof Error ? e.message : "調整失敗"); } }); }} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="text-xs text-[#8c88a6]">商品 *
+          <label className="text-xs text-[#6f6a89]">商品 *
             <select name="productId" required className={`mt-1 ${field}`}>
               {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.sku})</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">倉庫 *
+          <label className="text-xs text-[#6f6a89]">倉庫 *
             <select name="warehouseId" required className={`mt-1 ${field}`}>
               {warehouses.map((w) => <option key={w.id} value={w.id}>{w.code} {w.name}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">調整數量（可負）*<input name="delta" type="number" step="1" required className={`mt-1 ${field}`} placeholder="例：10 或 -3" /></label>
-          <label className="text-xs text-[#8c88a6]">備註<input name="note" className={`mt-1 ${field}`} placeholder="調整原因" /></label>
+          <label className="text-xs text-[#6f6a89]">調整數量（可負）*<input name="delta" type="number" step="1" required className={`mt-1 ${field}`} placeholder="例：10 或 -3" /></label>
+          <label className="text-xs text-[#6f6a89]">備註<input name="note" className={`mt-1 ${field}`} placeholder="調整原因" /></label>
           <div className="flex items-end gap-2">
             <button type="submit" disabled={pending} className="rounded-lg bg-[#6d4aff] px-4 py-2 text-xs font-medium text-white hover:bg-[#5a36e0] disabled:opacity-50">{pending ? "處理中…" : "確認調整"}</button>
-            {message && <span className="text-xs text-[#e05a5a]">{message}</span>}
+            {message && <span className="text-xs text-[#d92d20]">{message}</span>}
           </div>
         </form>
       )}

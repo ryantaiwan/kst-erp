@@ -35,6 +35,7 @@ export default async function SalesOrdersPage({ searchParams }: { searchParams: 
       <SimplePagination page={page} total={countRows[0]?.n ?? 0} basePath="/sales/orders" />
       <SimpleTable
         rows={rows}
+        caption="銷貨訂單清單"
         empty="尚無銷貨訂單，請用上方表單新增"
         columns={[
           {

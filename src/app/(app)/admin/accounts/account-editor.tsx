@@ -26,8 +26,8 @@ export function AccountEditor({ row, roles }: { row: Row; roles: { key: string; 
         <option value="active">啟用</option><option value="disabled">停用</option>
       </select>
       <button type="submit" disabled={pending} className="rounded bg-[#6d4aff] px-2 py-1 text-[11px] text-white disabled:opacity-50">存</button>
-      <button type="button" onClick={() => setOpen(false)} className="text-[11px] text-[#9b96b0]">×</button>
-      {msg && <span className="text-[10px] text-[#e05a5a]">{msg}</span>}
+      <button type="button" onClick={() => setOpen(false)} className="text-[11px] text-[#6f6a89]">×</button>
+      {msg && <span className="text-[10px] text-[#d92d20]">{msg}</span>}
     </form>
   );
 }

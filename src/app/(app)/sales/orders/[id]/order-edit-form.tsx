@@ -34,17 +34,17 @@ export function OrderEditForm({ id, customerId, status, expectedShipDate, custom
       <section className="rounded-xl border border-[#e9e6f3] bg-white p-5">
         <h2 className="mb-3 text-sm font-semibold">訂單資訊</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label className="text-xs text-[#8c88a6]">客戶
+          <label className="text-xs text-[#6f6a89]">客戶
             <select name="customerId" defaultValue={customerId} className={`mt-1 ${field}`}>
               {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">狀態
+          <label className="text-xs text-[#6f6a89]">狀態
             <select name="status" defaultValue={status} className={`mt-1 ${field}`}>
               {STATUS.map((s) => <option key={s} value={s}>{LABEL[s] ?? s}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">預計出貨日
+          <label className="text-xs text-[#6f6a89]">預計出貨日
             <input name="expectedShipDate" type="date" defaultValue={expectedShipDate} className={`mt-1 ${field}`} />
           </label>
         </div>
@@ -66,7 +66,7 @@ export function OrderEditForm({ id, customerId, status, expectedShipDate, custom
                 className={`${field} min-w-0`} />
               <div className="flex items-center text-xs text-[#57536e]">
                 小計 {((it.qty || 0) * (it.price || 0)).toLocaleString("zh-TW", { minimumFractionDigits: 2 })}
-                <span className="ml-1 text-[10px] text-[#9b96b0]">已出 {it.shippedQty}</span>
+                <span className="ml-1 text-[10px] text-[#6f6a89]">已出 {it.shippedQty}</span>
               </div>
             </div>
           ))}

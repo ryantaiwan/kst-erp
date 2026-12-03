@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
+import { StatusBadge } from "@/components/status-badge";
 import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 import { getDepartments, getEmployees } from "@/lib/hr";
 import { createEmployee } from "./actions";
@@ -7,12 +8,6 @@ import { EmployeeForm } from "./employee-form";
 import { EmployeeEdit } from "./employee-edit";
 
 export const instant = false;
-
-const STATUS_LABEL: Record<string, string> = {
-  active: "在職",
-  on_leave: "留職停薪",
-  resigned: "離職",
-};
 
 export default async function EmployeesPage() {
   const [rows, depts] = await Promise.all([getEmployees(), getDepartments()]);
@@ -40,11 +35,7 @@ export default async function EmployeesPage() {
             {
               key: "status",
               label: "狀態",
-              render: (r) => (
-                <span className={r.status === "active" ? "text-[#0d8a45]" : "text-[#9b96b0]"}>
-                  {STATUS_LABEL[r.status] ?? r.status}
-                </span>
-              ),
+              render: (r) => <StatusBadge status={r.status} domain="employee" />,
             },
             { key: "edit", label: "作業", render: (r) => <EmployeeEdit row={r as never} departments={depts.map((d) => ({ id: d.id, name: d.name }))} /> },
           ]}

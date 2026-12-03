@@ -120,7 +120,7 @@ function SidebarContent({
           if (items.length === 0) return null;
           return (
             <div key={group.label} className="mb-4">
-              <div className="mb-1 px-3 text-[10px] tracking-widest text-[#aaa5bd]">{group.label}</div>
+              <div className="mb-1 px-3 text-[10px] tracking-widest text-[#6f6a89]">{group.label}</div>
               {items.map((item) => {
                 // 進入子頁面（如 /sales/orders/[id]）時，上層選單仍視為目前功能
                 // 首頁 "/" 例外，避免所有路徑都配對到
@@ -187,7 +187,7 @@ export function AppShell({
           </div>
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold">ERP System</div>
-            <div className="truncate text-[10px] text-[#8c88a6]">進銷存管理模組</div>
+            <div className="truncate text-[10px] text-[#6f6a89]">進銷存管理模組</div>
           </div>
         </div>
         <SidebarContent groups={groups} visibility={visibility} accountType={accountType} pathname={pathname} />
@@ -208,7 +208,7 @@ export function AppShell({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-semibold">ERP System</div>
-                <div className="truncate text-[10px] text-[#8c88a6]">{user.name ?? user.email ?? "進銷存管理模組"}</div>
+                <div className="truncate text-[10px] text-[#6f6a89]">{user.name ?? user.email ?? "進銷存管理模組"}</div>
               </div>
               <button aria-label="關閉" onClick={() => setMenuOpen(false)} className="rounded p-1 text-[#57536e]">
                 <X size={18} />
@@ -227,7 +227,7 @@ export function AppShell({
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-40 flex min-h-14 items-center justify-between gap-2 border-b border-[#e9e6f3] bg-white px-3 py-2 md:px-6">
-          <div className="flex min-w-0 items-center gap-2 text-xs text-[#8c88a6]">
+          <div className="flex min-w-0 items-center gap-2 text-xs text-[#6f6a89]">
             <button
               aria-label="開啟選單"
               onClick={() => setMenuOpen(true)}

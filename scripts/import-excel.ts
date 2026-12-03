@@ -151,7 +151,8 @@ async function main() {
   const detailRepair = master.getWorksheet("維修明細(L6AH2)");
   detailRepair?.eachRow((row, n) => {
     if (n === 1) return;
-    collectProduct(text(row.getCell(6).value) || text(row.getCell(7).value), text(row.getCell(9).value), "維修明細");
+    // 第 8 欄才是「部品類型/名稱/型號/規格」；第 9 欄是出貨日，早期誤當成品名。
+    collectProduct(text(row.getCell(6).value) || text(row.getCell(7).value), text(row.getCell(8).value), "維修明細");
   });
   const detailSales = master.getWorksheet("銷售明細 (L6AH2)");
   detailSales?.eachRow((row, n) => {

@@ -32,26 +32,26 @@ export function PurchaseOrderForm({ suppliers, products }: {
             } catch (e) { setMsg(e instanceof Error ? e.message : "新增失敗"); notifyError(e, "新增失敗"); }
           });
         }} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <label className="text-xs text-[#8c88a6]">供應商 *
+          <label className="text-xs text-[#6f6a89]">供應商 *
             <select name="supplierId" required className={field}>
               {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">商品
+          <label className="text-xs text-[#6f6a89]">商品
             <select name="productId" className={field}>
               <option value="">（不指定）</option>
               {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.sku})</option>)}
             </select>
           </label>
-          <label className="text-xs text-[#8c88a6]">品名 *<input name="description" required placeholder="品名 / 型號" className={field} /></label>
-          <label className="text-xs text-[#8c88a6]">數量<input name="qty" type="number" min="1" defaultValue="1" className={field} /></label>
-          <label className="text-xs text-[#8c88a6]">單價<input name="price" type="number" min="0" step="0.01" required className={field} /></label>
-          <label className="text-xs text-[#8c88a6]">預計到貨日<input name="expectedDate" type="date" className={field} /></label>
+          <label className="text-xs text-[#6f6a89]">品名 *<input name="description" required placeholder="品名 / 型號" className={field} /></label>
+          <label className="text-xs text-[#6f6a89]">數量<input name="qty" type="number" min="1" defaultValue="1" className={field} /></label>
+          <label className="text-xs text-[#6f6a89]">單價<input name="price" type="number" min="0" step="0.01" required className={field} /></label>
+          <label className="text-xs text-[#6f6a89]">預計到貨日<input name="expectedDate" type="date" className={field} /></label>
           <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
             <button type="submit" disabled={pending} className="h-9 rounded-lg bg-[#6d4aff] px-4 text-xs font-medium text-white disabled:opacity-50">
               {pending ? "建立中…" : "建立採購單"}
             </button>
-            {msg && <span className={`text-xs ${msg.startsWith("已建立") ? "text-[#0d8a45]" : "text-[#e05a5a]"}`}>{msg}</span>}
+            {msg && <span className={`text-xs ${msg.startsWith("已建立") ? "text-[#087a3d]" : "text-[#d92d20]"}`}>{msg}</span>}
           </div>
         </form>
       )}

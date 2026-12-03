@@ -16,8 +16,8 @@ export function TaxChart({ rows }: { rows: Row[] }) {
       <ResponsiveContainer width="100%" height="88%">
         <BarChart data={data} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f1eff7" />
-          <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#9b96b0" }} />
-          <YAxis tick={{ fontSize: 10, fill: "#9b96b0" }} />
+          <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#6f6a89" }} />
+          <YAxis tick={{ fontSize: 10, fill: "#6f6a89" }} />
           <Tooltip formatter={(v) => Number(v ?? 0).toLocaleString("zh-TW")} />
           <Legend wrapperStyle={{ fontSize: 11 }} />
           <Bar dataKey="銷項" fill="#6d4aff" />

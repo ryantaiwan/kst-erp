@@ -57,7 +57,7 @@ export function SettlementForm({ rows, mode }: { rows: Row[]; mode: "settle" | "
 
   if (rows.length === 0) {
     return (
-      <div className="mb-5 rounded-xl border border-[#e9e6f3] bg-white p-6 text-center text-sm text-[#8c88a6]">
+      <div className="mb-5 rounded-xl border border-[#e9e6f3] bg-white p-6 text-center text-sm text-[#6f6a89]">
         {mode === "settle" ? "目前沒有待結算且有業務分潤的紀錄" : "目前沒有已結算的紀錄"}
       </div>
     );
@@ -67,7 +67,7 @@ export function SettlementForm({ rows, mode }: { rows: Row[]; mode: "settle" | "
     <div className="mb-5 overflow-x-auto rounded-xl border border-[#e9e6f3] bg-white">
       <table className="w-full text-[12px]">
         <thead>
-          <tr className="bg-[#fbfaff] text-left text-[#9b96b0]">
+          <tr className="bg-[#fbfaff] text-left text-[#6f6a89]">
             <th className="px-4 py-3">
               <input type="checkbox" checked={allSelected} onChange={toggleAll} className="accent-[#6d4aff]" />
             </th>
@@ -92,7 +92,7 @@ export function SettlementForm({ rows, mode }: { rows: Row[]; mode: "settle" | "
               <td className="whitespace-nowrap px-4 py-3 font-medium text-[#5538d6]">{r.sourceId}</td>
               <td className="whitespace-nowrap px-4 py-3">{formatMoney(r.profitCents)}</td>
               <td className="whitespace-nowrap px-4 py-3">{r.salespersonPercent}%</td>
-              <td className="whitespace-nowrap px-4 py-3 font-medium text-[#0d8a45]">
+              <td className="whitespace-nowrap px-4 py-3 font-medium text-[#087a3d]">
                 {formatMoney(r.salespersonCents)}
               </td>
               {mode === "settle" && (
@@ -108,10 +108,10 @@ export function SettlementForm({ rows, mode }: { rows: Row[]; mode: "settle" | "
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-[12px] text-[#57536e]">已選 {selected.size} 筆</span>
           <div className="ml-auto flex items-center gap-2 text-right">
-            <span className="text-[12px] text-[#8c88a6]">合計業務分潤</span>
+            <span className="text-[12px] text-[#6f6a89]">合計業務分潤</span>
             <span className="text-right font-semibold tabular-nums text-[#5538d6]">{formatMoney(totalCommission)}</span>
           </div>
-          {message && <span className="text-[11px] text-[#e05a5a]">{message}</span>}
+          {message && <span className="text-[11px] text-[#d92d20]">{message}</span>}
         </div>
         <button
           onClick={submit}
@@ -154,7 +154,7 @@ function PercentEditor({ id, current, disabled }: { id: string; current: number;
         onBlur={save}
         className="w-16 rounded border border-[#e9e6f3] px-2 py-1 text-right text-[12px] outline-none focus:border-[#6d4aff] disabled:opacity-50"
       />
-      <span className="text-[#9b96b0]">%</span>
+      <span className="text-[#6f6a89]">%</span>
     </span>
   );
 }

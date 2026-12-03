@@ -7,7 +7,7 @@ import { formatDate, formatBusinessDate, formatMoney } from "@/lib/utils"
 
 type Row = { id: string; invoiceNo: string; invoiceDate: Date; amountCents: number; status: string; paidAt: Date | null; partyId: string | null };
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 const iso = (d: Date | null) => d ? d.toISOString().slice(0, 10) : "";
 
 export function InvoiceEdit({ row }: { row: Row }) {
@@ -24,7 +24,7 @@ export function InvoiceEdit({ row }: { row: Row }) {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-5" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-[#5538d6]">進項發票 {row.invoiceNo}</h3>
-              <button onClick={() => setOpen(false)} className="text-xs text-[#9b96b0]">關閉</button>
+              <button onClick={() => setOpen(false)} className="text-xs text-[#6f6a89]">關閉</button>
             </div>
 
             {!editing ? (
@@ -43,7 +43,7 @@ export function InvoiceEdit({ row }: { row: Row }) {
                   <button disabled={pending} onClick={() => {
                     if (!confirm("確定刪除這張發票？")) return;
                     startTransition(async () => { await deleteInvoice(row.id); notifySuccess("已刪除"); setOpen(false); router.refresh(); });
-                  }} className="h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#e05a5a] disabled:opacity-50">刪除</button>
+                  }} className="h-9 rounded-lg border border-[#f0caca] px-4 text-xs text-[#d92d20] disabled:opacity-50">刪除</button>
                 </div>
               </>
             ) : (
@@ -73,5 +73,5 @@ export function InvoiceEdit({ row }: { row: Row }) {
 }
 
 function Info({ label, value }: { label: string; value: string }) {
-  return <div><dt className="text-[#9b96b0]">{label}</dt><dd className="mt-0.5 break-words text-[#26223d]">{value}</dd></div>;
+  return <div><dt className="text-[#6f6a89]">{label}</dt><dd className="mt-0.5 break-words text-[#26223d]">{value}</dd></div>;
 }

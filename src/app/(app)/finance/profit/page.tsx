@@ -40,7 +40,7 @@ export default async function ProfitPage({
         right={
           <div className="flex gap-2">
             <Stat label="筆數" value={`${summary.count}`} tone="text-[#26223d]" />
-            <Stat label="總利潤" value={formatMoney(summary.profitCents)} tone="text-[#0d8a45]" />
+            <Stat label="總利潤" value={formatMoney(summary.profitCents)} tone="text-[#087a3d]" />
             <Stat label="業務分潤待結" value={formatMoney(summary.unsettledSalespersonCents)} tone="text-[#5538d6]" />
           </div>
         }
@@ -62,7 +62,7 @@ export default async function ProfitPage({
           <FilterLink href="/finance/profit?filter=unsettled&page=1" active={filter === "unsettled"}>未結算</FilterLink>
           <FilterLink href="/finance/profit?filter=settled&page=1" active={filter === "settled"}>已結算</FilterLink>
         </div>
-        <span className="text-[11px] text-[#9b96b0]">顯示最近 100 筆</span>
+        <span className="text-[11px] text-[#6f6a89]">顯示最近 100 筆</span>
       </div>
 
       {filter !== "settled" && (
@@ -83,7 +83,7 @@ export default async function ProfitPage({
           { key: "id", label: "來源單號", render: (r) => <ProfitDetail row={r as never} /> },
           { key: "revenue", label: "未稅金額", render: (r) => formatMoney(r.revenueCents) },
           { key: "cost", label: "成本", render: (r) => formatMoney(r.costCents) },
-          { key: "profit", label: "利潤", render: (r) => <span className="text-[#0d8a45]">{formatMoney(r.profitCents)}</span> },
+          { key: "profit", label: "利潤", render: (r) => <span className="text-[#087a3d]">{formatMoney(r.profitCents)}</span> },
           { key: "base", label: "公司留", render: (r) => formatMoney(r.companyBaseCents) },
           { key: "pct", label: "業務%", render: (r) => `${r.salespersonPercent}%` },
           { key: "sp", label: "業務分潤", render: (r) => formatMoney(r.salespersonCents) },
@@ -93,9 +93,9 @@ export default async function ProfitPage({
             label: "結算狀態",
             render: (r) =>
               r.settledAt ? (
-                <span className="text-[#0d8a45]">已結算 {formatDate(r.settledAt)}</span>
+                <span className="text-[#087a3d]">已結算 {formatDate(r.settledAt)}</span>
               ) : (
-                <span className="text-[#9b96b0]">未結算</span>
+                <span className="text-[#6f6a89]">未結算</span>
               ),
           },
         ]}
@@ -146,7 +146,7 @@ function FilterLink({ href, active, children }: { href: string; active: boolean;
 function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className={`text-sm font-semibold ${tone}`}>{value}</div>
     </div>
   );
@@ -155,7 +155,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone: stri
 function StatBox({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
-      <div className="text-[11px] text-[#9b96b0]">{label}</div>
+      <div className="text-[11px] text-[#6f6a89]">{label}</div>
       <div className="mt-1 text-right text-lg font-semibold tabular-nums text-[#26223d]">{value}</div>
     </div>
   );

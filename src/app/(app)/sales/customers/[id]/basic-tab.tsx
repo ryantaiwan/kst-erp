@@ -7,7 +7,7 @@ import { notifyError, notifySuccess } from "@/lib/notify";
 import type { CustomerData } from "./customer-tabs";
 
 const field = "mt-1 w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function BasicTab({ customer }: { customer: CustomerData }) {
   const router = useRouter();

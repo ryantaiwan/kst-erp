@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { accounts, roles, users } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
+import { StatusBadge } from "@/components/status-badge";
 import { formatDate } from "@/lib/utils";
 import { AccountEditor } from "./account-editor";
 
@@ -47,14 +48,14 @@ export default async function AccountsPage() {
             render: (r) => (
               <span>
                 <span className="font-medium text-[#26223d]">{r.name ?? "—"}</span>
-                {r.email ? <span className="ml-2 text-[10px] text-[#9b96b0]">{r.email}</span> : null}
+                {r.email ? <span className="ml-2 text-[10px] text-[#6f6a89]">{r.email}</span> : null}
               </span>
             ),
           },
           {
             key: "id",
             label: "帳號 ID",
-            render: (r) => <span className="text-[10px] text-[#9b96b0]">{r.id}</span>,
+            render: (r) => <span className="text-[10px] text-[#6f6a89]">{r.id}</span>,
           },
           {
             key: "type",
@@ -79,17 +80,7 @@ export default async function AccountsPage() {
           {
             key: "status",
             label: "狀態",
-            render: (r) => (
-              <span
-                className={
-                  r.status === "active"
-                    ? "rounded-md bg-emerald-50 px-2 py-1 text-[11px] text-emerald-700"
-                    : "rounded-md bg-slate-100 px-2 py-1 text-[11px] text-slate-600"
-                }
-              >
-                {r.status === "active" ? "啟用" : r.status}
-              </span>
-            ),
+            render: (r) => <StatusBadge status={r.status} domain="account" />,
           },
           { key: "created", label: "建立時間", render: (r) => formatDate(r.createdAt) },
           { key: "edit", label: "作業", render: (r) => <AccountEditor row={{ id: r.id, role: r.role, accountType: r.accountType, dataScope: r.dataScope, status: r.status }} roles={roleRows.map((x) => ({ key: x.key, name: x.name }))} /> },

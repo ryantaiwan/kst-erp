@@ -42,11 +42,11 @@ export function CustomerTabs({
             className={`border-b-2 px-4 py-2 text-xs font-medium transition ${
               tab === t.key
                 ? "border-[#6d4aff] text-[#5538d6]"
-                : "border-transparent text-[#8c88a6] hover:text-[#57536e]"
+                : "border-transparent text-[#6f6a89] hover:text-[#57536e]"
             }`}
           >
             {t.label}
-            <span className="ml-1 text-[10px] text-[#aaa5bd]">
+            <span className="ml-1 text-[10px] text-[#6f6a89]">
               {t.key === "contact" ? contacts.length : t.key === "department" ? departments.length : ""}
             </span>
           </button>

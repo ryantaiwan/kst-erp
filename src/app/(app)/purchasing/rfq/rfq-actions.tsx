@@ -12,12 +12,12 @@ export function RfqActions({ rfqId, status }: { rfqId: string; status: string })
   const [pending, startTransition] = useTransition();
 
   if (status === "converted" || status === "closed") {
-    return <span className="text-[11px] text-[#9b96b0]">{status === "converted" ? "已轉採購單" : "已結案"}</span>;
+    return <span className="text-[11px] text-[#6f6a89]">{status === "converted" ? "已轉採購單" : "已結案"}</span>;
   }
 
   return (
     <div className="flex items-center gap-2">
-      {msg ? <span className="text-[11px] text-[#8c88a6]">{msg}</span> : null}
+      {msg ? <span className="text-[11px] text-[#6f6a89]">{msg}</span> : null}
       {status === "draft" && (
         <button
           onClick={() => startTransition(async () => {

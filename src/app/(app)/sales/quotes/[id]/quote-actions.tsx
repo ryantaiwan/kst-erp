@@ -27,7 +27,7 @@ export function QuoteActions({ quoteId, status }: { quoteId: string; status: str
 
   return (
     <div className="flex items-center gap-2">
-      {msg ? <span className="text-[11px] text-[#8c88a6]">{msg}</span> : null}
+      {msg ? <span className="text-[11px] text-[#6f6a89]">{msg}</span> : null}
       <a
         href={`/api/quotes/${quoteId}/pdf`}
         target="_blank"

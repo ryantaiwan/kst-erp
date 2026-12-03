@@ -23,7 +23,7 @@ export function SimplePagination({
   };
 
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8c88a6]">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6f6a89]">
       <span>
         共 {total.toLocaleString("zh-TW")} 筆 · 每頁 {PAGE_SIZE} 筆
         {total > 0 && <> · 顯示 {info.start}–{info.end}</>}

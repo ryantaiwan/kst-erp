@@ -11,7 +11,7 @@ export type Field = {
 };
 
 const inputCls = "w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const labelCls = "text-xs text-[#8c88a6]";
+const labelCls = "text-xs text-[#6f6a89]";
 
 /** 主資料通用的新增/編輯表單 */
 export function MasterForm({
@@ -79,7 +79,7 @@ export function MasterForm({
             <button type="submit" disabled={pending} className="rounded-lg bg-[#6d4aff] px-4 py-2 text-xs font-medium text-white hover:bg-[#5a36e0] disabled:opacity-50">
               {pending ? "儲存中…" : "儲存"}
             </button>
-            {message && <span className="text-xs text-[#e05a5a]">{message}</span>}
+            {message && <span className="text-xs text-[#d92d20]">{message}</span>}
           </div>
         </form>
       )}

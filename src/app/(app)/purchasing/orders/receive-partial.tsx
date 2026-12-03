@@ -20,7 +20,7 @@ export function ReceivePartial({ orderId }: { orderId: string }) {
       <button onClick={() => setOpen(!open)} className="text-[11px] text-[#5538d6] hover:underline">{open ? "收合" : "部分入庫"}</button>
       {open && (
         <span className="mt-2 block space-y-2 rounded-lg bg-[#fbfaff] p-3">
-          {msg && <span className="block text-[11px] text-[#e05a5a]">{msg}</span>}
+          {msg && <span className="block text-[11px] text-[#d92d20]">{msg}</span>}
           {items.map((it) => (
             <ReceiveRow key={it.id} item={it} disabled={pending}
               onSave={(qty) => { setMsg(""); startTransition(async () => { try { await receivePartial(orderId, it.id, qty); setMsg("已入庫"); } catch (e) { setMsg(e instanceof Error ? e.message : "失敗"); } }); }} />

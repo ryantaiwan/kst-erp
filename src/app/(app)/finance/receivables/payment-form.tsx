@@ -16,7 +16,7 @@ export function PaymentForm({ invoices }: { invoices: Invoice[] }) {
 
   if (invoices.length === 0) {
     return (
-      <div className="rounded-xl border border-[#e9e6f3] bg-white p-6 text-center text-sm text-[#8c88a6]">
+      <div className="rounded-xl border border-[#e9e6f3] bg-white p-6 text-center text-sm text-[#6f6a89]">
         目前沒有未收款的銷項發票。
       </div>
     );
@@ -25,7 +25,7 @@ export function PaymentForm({ invoices }: { invoices: Invoice[] }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="min-w-64 text-xs text-[#8c88a6]">
+        <label className="min-w-64 text-xs text-[#6f6a89]">
           發票
           <select
             value={invoiceId}
@@ -43,7 +43,7 @@ export function PaymentForm({ invoices }: { invoices: Invoice[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           收款金額
           <input
             value={amount}
@@ -74,7 +74,7 @@ export function PaymentForm({ invoices }: { invoices: Invoice[] }) {
           {pending ? "登錄中…" : "登錄收款"}
         </button>
       </div>
-      {msg ? <p className="mt-2 text-xs text-[#8c88a6]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-[#6f6a89]">{msg}</p> : null}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
+import { StatusBadge } from "@/components/status-badge";
 import { formatMoney } from "@/lib/utils";
 import { getDailyTax, getInvoiceDateRange, getMonthlyTax, getTaxSummary, type TaxSummaryRow } from "@/lib/tax-summary";
 import { TaxChart } from "./tax-chart";
@@ -53,7 +54,7 @@ export default async function TaxSummaryPage({
       <div className="mb-5 rounded-xl border border-[#e9e6f3] bg-white p-4">
         <form action="/finance/tax-summary" method="get" className="flex flex-wrap items-end gap-3">
           <label className="text-[12px]">
-            <span className="mb-1 block text-[#9b96b0]">起始日期</span>
+            <span className="mb-1 block text-[#6f6a89]">起始日期</span>
             <input
               type="date"
               name="from"
@@ -62,7 +63,7 @@ export default async function TaxSummaryPage({
             />
           </label>
           <label className="text-[12px]">
-            <span className="mb-1 block text-[#9b96b0]">結束日期（不含）</span>
+            <span className="mb-1 block text-[#6f6a89]">結束日期（不含）</span>
             <input
               type="date"
               name="to"
@@ -82,7 +83,7 @@ export default async function TaxSummaryPage({
           >
             清除
           </Link>
-          <span className="ml-auto text-[11px] text-[#9b96b0]">資料範圍：{range.min} ~ {range.max}</span>
+          <span className="ml-auto text-[11px] text-[#6f6a89]">資料範圍：{range.min} ~ {range.max}</span>
         </form>
       </div>
 
@@ -113,7 +114,7 @@ export default async function TaxSummaryPage({
           <KV label="已紀錄稅額差額" value={formatMoney(netTax)} />
           <KV label="推估稅額差額" value={formatMoney(estimatedOutputTax - estimatedInputTax)} />
         </div>
-        <p className="mt-3 text-[11px] leading-5 text-[#9b96b0]">
+        <p className="mt-3 text-[11px] leading-5 text-[#6f6a89]">
           註：歷史匯入資料的稅額欄位多為 0（稅額內含於發票金額），「推估」以含稅金額 × 5% 計算，僅供參考；
           實際申報請依發票上記載稅額為準。
         </p>
@@ -122,8 +123,9 @@ export default async function TaxSummaryPage({
       <div className="mb-3 text-sm font-semibold text-[#26223d]">依狀態統計</div>
       <div className="mb-6 overflow-x-auto rounded-xl border border-[#e9e6f3] bg-white">
         <table className="w-full text-[12px]">
+          <caption className="sr-only">依類型與狀態分類的銷項與進項發票統計</caption>
           <thead>
-            <tr className="bg-[#fbfaff] text-left text-[#9b96b0]">
+            <tr className="bg-[#fbfaff] text-left text-[#6f6a89]">
               <th className="px-4 py-3 font-medium">類型</th>
               <th className="px-4 py-3 font-medium">狀態</th>
               <th className="px-4 py-3 text-right font-medium">筆數</th>
@@ -135,7 +137,7 @@ export default async function TaxSummaryPage({
             {summary.map((r: TaxSummaryRow) => (
               <tr key={`${r.type}-${r.status}`} className="border-t border-[#f1eff7]">
                 <td className="px-4 py-3">{r.type === "output" ? "銷項" : "進項"}</td>
-                <td className="px-4 py-3">{r.status}</td>
+                <td className="px-4 py-3"><StatusBadge status={r.status} domain="invoice" /></td>
                 <td className="px-4 py-3 text-right">{r.count}</td>
                 <td className="px-4 py-3 text-right">{formatMoney(r.amountCents)}</td>
                 <td className="px-4 py-3 text-right">{formatMoney(r.taxCents)}</td>
@@ -159,7 +161,7 @@ function isVoid(status: string) {
 function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className={`text-sm font-semibold ${tone}`}>{value}</div>
     </div>
   );
@@ -182,7 +184,7 @@ function SummaryCard({
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="mb-2 text-[12px] font-semibold text-[#26223d]">{title}</div>
       <div className="text-right text-xl font-semibold tabular-nums text-[#5538d6]">{formatMoney(amount)}</div>
-      <div className="mt-2 flex flex-wrap justify-end gap-x-4 gap-y-1 text-right text-[11px] tabular-nums text-[#9b96b0]">
+      <div className="mt-2 flex flex-wrap justify-end gap-x-4 gap-y-1 text-right text-[11px] tabular-nums text-[#6f6a89]">
         <span>{count} 筆</span>
         <span>已紀錄稅額 {formatMoney(tax)}</span>
         <span>推估稅額 {formatMoney(estimatedTax)}</span>
@@ -194,7 +196,7 @@ function SummaryCard({
 function KV({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[#9b96b0]">{label}</div>
+      <div className="text-[#6f6a89]">{label}</div>
       <div className="mt-1 text-right font-semibold tabular-nums text-[#26223d]">{value}</div>
     </div>
   );

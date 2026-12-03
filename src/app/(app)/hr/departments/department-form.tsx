@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { createDepartment } from "./actions";
 
 const field = "w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function DepartmentForm() {
   const [open, setOpen] = useState(false);
@@ -45,7 +45,7 @@ export function DepartmentForm() {
             <button type="submit" disabled={pending} className="rounded-lg bg-[#6d4aff] px-4 py-2 text-xs font-medium text-white hover:bg-[#5a36e0] disabled:opacity-50">
               {pending ? "儲存中…" : "儲存"}
             </button>
-            {message && <span className="text-xs text-[#e05a5a]">{message}</span>}
+            {message && <span className="text-xs text-[#d92d20]">{message}</span>}
           </div>
         </form>
       )}

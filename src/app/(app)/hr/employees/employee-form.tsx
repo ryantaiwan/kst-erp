@@ -6,7 +6,7 @@ import { createEmployee } from "./actions";
 type Dept = { id: string; code: string; name: string };
 
 const field = "w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 
 export function EmployeeForm({ departments }: { departments: Dept[] }) {
   const [open, setOpen] = useState(false);
@@ -62,7 +62,7 @@ export function EmployeeForm({ departments }: { departments: Dept[] }) {
             >
               {pending ? "儲存中…" : "儲存"}
             </button>
-            {message && <span className="text-xs text-[#e05a5a]">{message}</span>}
+            {message && <span className="text-xs text-[#d92d20]">{message}</span>}
           </div>
         </form>
       )}

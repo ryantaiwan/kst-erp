@@ -21,7 +21,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-4">
       <div className="grid gap-3 sm:grid-cols-5">
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           發票號碼
           <input
             value={invoiceNo}
@@ -30,7 +30,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
             className="mt-1 block w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d]"
           />
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           廠商
           <select
             value={partyId}
@@ -43,7 +43,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
             ))}
           </select>
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           金額（含稅）
           <input
             value={amount}
@@ -54,7 +54,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
             className="mt-1 block w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d]"
           />
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           開立日
           <input
             value={date}
@@ -63,7 +63,7 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
             className="mt-1 block w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d]"
           />
         </label>
-        <label className="text-xs text-[#8c88a6]">
+        <label className="text-xs text-[#6f6a89]">
           付款狀態
           <select
             value={status}
@@ -106,10 +106,10 @@ export function ApForm({ suppliers }: { suppliers: Option[] }) {
         >
           {pending ? "登錄中…" : "登錄發票"}
         </button>
-        <span className="text-[11px] text-[#9b96b0]">稅金依系統設定稅率（5%）自動計算</span>
+        <span className="text-[11px] text-[#6f6a89]">稅金依系統設定稅率（5%）自動計算</span>
       </div>
 
-      {msg ? <p className="mt-2 text-xs text-[#8c88a6]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-[#6f6a89]">{msg}</p> : null}
     </div>
   );
 }

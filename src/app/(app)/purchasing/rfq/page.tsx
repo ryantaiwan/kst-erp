@@ -2,19 +2,13 @@ import { db } from "@/db";
 import { suppliers } from "@/db/schema";
 import { PageHeader } from "@/components/page-header";
 import { SimpleTable } from "@/components/simple-table";
+import { StatusBadge } from "@/components/status-badge";
 import { formatDate, formatBusinessDate } from "@/lib/utils"
 import { RfqForm } from "./rfq-form";
 import { RfqActions } from "./rfq-actions";
 import { getRfqList } from "./actions";
 
 export const instant = false;
-
-const STATUS_LABEL: Record<string, string> = {
-  draft: "草稿",
-  sent: "已詢價",
-  converted: "已轉採購單",
-  closed: "已結案",
-};
 
 export default async function RfqPage() {
   const rows = await getRfqList();
@@ -34,6 +28,7 @@ export default async function RfqPage() {
       <div className="mb-3 mt-6 text-sm font-semibold text-[#26223d]">詢價紀錄</div>
       <SimpleTable
         rows={rows}
+        caption="詢價單清單"
         empty="尚無詢價單，請用上方表單建立"
         columns={[
           { key: "no", label: "詢價單號", render: (r) => <span className="font-medium text-[#5538d6]">{r.rfqNo}</span> },
@@ -45,11 +40,7 @@ export default async function RfqPage() {
           {
             key: "status",
             label: "狀態",
-            render: (r) => (
-              <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] text-slate-600">
-                {STATUS_LABEL[r.status] ?? r.status}
-              </span>
-            ),
+            render: (r) => <StatusBadge status={r.status} domain="rfq" />,
           },
           {
             key: "action",

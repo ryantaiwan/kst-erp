@@ -31,7 +31,7 @@ export function FlashMessage() {
       <div
         className={`rounded-lg border px-4 py-3 text-xs shadow-lg ${
           flash.type === "success"
-            ? "border-[#b7e4c8] bg-[#f0faf4] text-[#0d8a45]"
+            ? "border-[#b7e4c8] bg-[#f0faf4] text-[#087a3d]"
             : "border-[#f0caca] bg-[#fff5f5] text-[#c0392b]"
         }`}
       >

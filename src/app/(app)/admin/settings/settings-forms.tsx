@@ -4,7 +4,7 @@ import { useTransition, useState } from "react";
 import { createTaxSetting, updateTaxSetting, saveProfitRule, updateCompanySettings, updateLoginSettings } from "./actions";
 
 const field = "w-full rounded-lg border border-[#e9e6f3] px-3 py-2 text-xs text-[#26223d] outline-none focus:border-[#6d4aff]";
-const label = "text-xs text-[#8c88a6]";
+const label = "text-xs text-[#6f6a89]";
 const btn = "rounded-lg bg-[#6d4aff] px-4 py-2 text-xs font-medium text-white hover:bg-[#5a36e0] disabled:opacity-50";
 
 type Tax = { id: string; percent: number; startDate: string; note: string | null };
@@ -26,7 +26,7 @@ export function TaxSettingsForm({ taxes }: { taxes: Tax[] }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-5">
       <h2 className="text-sm font-semibold">稅率設定</h2>
-      <p className="mt-1 text-[11px] text-[#9b96b0]">可指定開始日期，變更不回溯；既有單據維持原稅率快照</p>
+      <p className="mt-1 text-[11px] text-[#6f6a89]">可指定開始日期，變更不回溯；既有單據維持原稅率快照</p>
 
       <div className="mt-4 space-y-2">
         {taxes.map((t) => (
@@ -55,7 +55,7 @@ export function ProfitRuleForm({ percent, effectiveDate }: { percent: number; ef
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-5">
       <h2 className="text-sm font-semibold">分潤規則</h2>
-      <p className="mt-1 text-[11px] text-[#9b96b0]">公司基本留 · 業務% 每筆輸入（以利潤為基數）· 剩餘回公司</p>
+      <p className="mt-1 text-[11px] text-[#6f6a89]">公司基本留 · 業務% 每筆輸入（以利潤為基數）· 剩餘回公司</p>
       <form action={(fd) => run(() => saveProfitRule(fd))} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className={label}>公司基本留 (%)<input name="companyBasePercent" type="number" min="0" max="100" defaultValue={percent} className={`mt-1 ${field}`} /></label>
         <label className={label}>生效日期<input name="effectiveDate" type="date" defaultValue={effectiveDate} className={`mt-1 ${field}`} /></label>
@@ -80,7 +80,7 @@ export function CompanySettingsForm({ settings }: { settings: Record<string, str
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-5">
       <h2 className="text-sm font-semibold">公司資料</h2>
-      <p className="mt-1 text-[11px] text-[#9b96b0]">用於報價單 PDF 抬頭與頁尾</p>
+      <p className="mt-1 text-[11px] text-[#6f6a89]">用於報價單 PDF 抬頭與頁尾</p>
       <form action={(fd) => run(() => updateCompanySettings(fd))} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {keys.map(([key, name]) => (
           <label key={key} className={label}>{name}<input name={key} defaultValue={settings[key] ?? ""} className={`mt-1 ${field}`} /></label>
@@ -99,7 +99,7 @@ export function LoginSettingsForm({ enabled }: { enabled: boolean }) {
   return (
     <div className="rounded-xl border border-[#e9e6f3] bg-white p-5">
       <h2 className="text-sm font-semibold">登入方式</h2>
-      <p className="mt-1 text-[11px] text-[#9b96b0]">LINE 始終啟用；Google 需同時在 Vercel 設定 AUTH_ENABLE_GOOGLE=true 並填寫金鑰才會生效</p>
+      <p className="mt-1 text-[11px] text-[#6f6a89]">LINE 始終啟用；Google 需同時在 Vercel 設定 AUTH_ENABLE_GOOGLE=true 並填寫金鑰才會生效</p>
       <form action={(fd) => run(() => updateLoginSettings(fd))} className="mt-4 flex items-end gap-3">
         <label className={label}>
           Google 登入

@@ -9,15 +9,9 @@ import { QuoteEdit } from "./quote-edit";
 import { TotalsBlock } from "@/components/totals-block";
 import { QuoteActions } from "./quote-actions";
 import { toDateInputValue } from "@/lib/time";
+import { statusLabel } from "@/lib/status";
 
 export const instant = false;
-
-const STATUS_LABEL: Record<string, string> = {
-  draft: "草稿",
-  confirmed: "已確認",
-  converted: "已轉訂單",
-  expired: "已過期",
-};
 
 export default async function QuoteDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -52,7 +46,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
             <h2 className="mb-3 text-sm font-semibold text-[#26223d]">品項明細</h2>
             <table className="w-full text-[12px]">
               <thead>
-                <tr className="border-b border-[#f1eff7] text-left text-[#9b96b0]">
+                <tr className="border-b border-[#f1eff7] text-left text-[#6f6a89]">
                   <th className="w-8 py-2 font-medium">#</th>
                   <th className="py-2 font-medium">品名 / 型號 / 規格 / 說明</th>
                   <th className="w-20 py-2 text-right font-medium">數量</th>
@@ -64,7 +58,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
               <tbody>
                 {items.map((it) => (
                   <tr key={it.id} className="border-b border-[#f8f7fc]">
-                    <td className="py-2 text-[#9b96b0]">{it.lineNo}</td>
+                    <td className="py-2 text-[#6f6a89]">{it.lineNo}</td>
                     <td className="py-2 text-[#26223d]">
                       {it.description.split("\n").map((line, i) => (
                         <span key={i} className="block">
@@ -120,7 +114,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
             <h2 className="mb-3 text-sm font-semibold text-[#26223d]">單據資訊</h2>
             <dl className="space-y-2 text-xs">
               <Row label="報價單號" value={quote.quoteNo} />
-              <Row label="狀態" value={STATUS_LABEL[quote.status] ?? quote.status} />
+              <Row label="狀態" value={statusLabel(quote.status, "quote")} />
               <Row label="報價日期" value={formatBusinessDate(quote.quoteDate)} />
               <Row label="有效期限" value={formatBusinessDate(quote.validUntil)} />
               <Row label="稅率快照" value={`${(quote.taxRateSnapshot / 100).toFixed(0)}%`} />
@@ -155,7 +149,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
 function Row({ label, value }: { label: string; value?: string | null }) {
   return (
     <div className="flex gap-3">
-      <dt className="w-20 shrink-0 text-[#9b96b0]">{label}</dt>
+      <dt className="w-20 shrink-0 text-[#6f6a89]">{label}</dt>
       <dd className="min-w-0 flex-1 break-words text-[#26223d]">{value || "—"}</dd>
     </div>
   );

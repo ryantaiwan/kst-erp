@@ -56,7 +56,7 @@ export default async function AttendancePage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-[#e9e6f3] bg-white px-3 py-2">
-      <div className="text-[10px] text-[#9b96b0]">{label}</div>
+      <div className="text-[10px] text-[#6f6a89]">{label}</div>
       <div className="text-sm font-semibold text-[#26223d]">{value}</div>
     </div>
   );
